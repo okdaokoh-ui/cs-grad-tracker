@@ -1,13 +1,45 @@
 {
-  "notification_id": "20261224-111540",
-  "updated_at": "2026-12-24T11:35:03+08:00",
-  "updated_at_display": "2026-12-24 11:35",
-  "has_updates": false,
-  "headline": "📋 [資工所追蹤] 6 校目前無新增異動",
-  "summary_body": "本次巡檢交大、成大、政大、中央、中興、中山資工所，無新公告或近期提醒。",
+  "notification_id": "20261225-032159",
+  "updated_at": "2026-12-25T03:21:59+08:00",
+  "updated_at_display": "2026-12-25 03:21",
+  "has_updates": true,
+  "headline": "🔴 [重要｜資工所] 政大3天後開放資格確認｜中山3天後開放印准考證",
+  "summary_body": "• [🔴最高重要｜政大3天後開放資格確認] 報名資格審核結果公告（14:00 起上網確認是否有補件問題）\n• [🔴最高重要｜中山3天後開放印准考證] 開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
   "new_count": 0,
-  "urgent_deadline_count": 0,
+  "urgent_deadline_count": 2,
   "new_items": [],
-  "urgent_deadlines": []
+  "urgent_deadlines": [
+    {
+      "id": "nccu_qual_check",
+      "school_id": "nccu",
+      "school_name": "政大",
+      "date": "2026-12-28",
+      "time": "14:00",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "報名資格審核結果公告（14:00 起上網確認是否有補件問題）",
+      "category": "資格確認",
+      "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
+      "note": "【影響考試資格】已報名完成者正常都會通過，但務必花 1 分鐘上網確認審核狀態，萬一資料有誤才來得及聯絡補救。",
+      "days_left": 3,
+      "is_ongoing": false
+    },
+    {
+      "id": "nsysu_admit_card",
+      "school_id": "nsysu",
+      "school_name": "中山",
+      "date": "2026-12-28",
+      "end_date": "2027-02-03",
+      "time": "17:00",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）",
+      "category": "印准考證",
+      "url": "https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41",
+      "note": "【開放開始日，不是 12/28 截止】12/28 17:00 起開放自行列印，一直到考試前都可下載；學校不寄紙本，考試當天一定要帶去。",
+      "days_left": 3,
+      "is_ongoing": false
+    }
+  ]
 }
