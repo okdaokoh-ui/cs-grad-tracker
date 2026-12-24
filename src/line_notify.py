@@ -1,0 +1,216 @@
+import json
+import os
+import urllib.request
+
+
+def _safe_uri(url: str, fallback: str) -> str:
+    if url and (url.startswith("https://") or url.startswith("http://")):
+        return url
+    return fallback
+
+
+def send_line_flex(
+    *,
+    headline: str,
+    updated_at_display: str,
+    report_url: str,
+    new_items: list[dict],
+    urgent_deadlines: list[dict],
+) -> tuple[bool, str]:
+    token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
+    user_id = os.environ.get("LINE_USER_ID", "").strip()
+    if not token or not user_id:
+        return False, "Skipped LINE push: LINE_CHANNEL_ACCESS_TOKEN or LINE_USER_ID not set."
+
+    fallback_url = report_url if report_url.startswith("http") else "https://exam.nycu.edu.tw/ma-me.html"
+
+    body_contents = []
+
+    if urgent_deadlines:
+        body_contents.append(
+            {
+                "type": "text",
+                "text": "⏰ 近期重要期限提醒",
+                "weight": "bold",
+                "size": "sm",
+                "color": "#DC2626",
+                "margin": "sm",
+            }
+        )
+        for d in urgent_deadlines[:4]:
+            when = "今天！" if d["days_left"] == 0 else f"倒數 {d['days_left']} 天"
+            body_contents.append(
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "margin": "sm",
+                    "paddingAll": "8px",
+                    "backgroundColor": "#FEF2F2",
+                    "cornerRadius": "8px",
+                    "action": {"type": "uri", "uri": _safe_uri(d.get("url", ""), fallback_url)},
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": f"[{d['school_name']}・{when}] {d['category']}",
+                            "size": "xs",
+                            "weight": "bold",
+                            "color": "#B91C1C",
+                        },
+                        {
+                            "type": "text",
+                            "text": d["title"][:60],
+                            "size": "sm",
+                            "wrap": True,
+                            "color": "#111827",
+                            "margin": "xs",
+                        },
+                    ],
+                }
+            )
+
+    if new_items:
+        body_contents.append(
+            {
+                "type": "text",
+                "text": f"📢 最新官方公告（共 {len(new_items)} 則）",
+                "weight": "bold",
+                "size": "sm",
+                "color": "#1D4ED8",
+                "margin": "md",
+            }
+        )
+        for it in sorted(new_items, key=lambda x: x["priority"])[:5]:
+            body_contents.append(
+                {
+                    "type": "box",
+                    "layout": "vertical",
+                    "margin": "sm",
+                    "paddingAll": "8px",
+                    "backgroundColor": "#F8FAFC",
+                    "cornerRadius": "8px",
+                    "action": {"type": "uri", "uri": _safe_uri(it.get("url", ""), fallback_url)},
+                    "contents": [
+                        {
+                            "type": "text",
+                            "text": f"[{it['school_name']}] {it['badge']}",
+                            "size": "xs",
+                            "weight": "bold",
+                            "color": "#2563EB",
+                        },
+                        {
+                            "type": "text",
+                            "text": it["title"][:70],
+                            "size": "sm",
+                            "wrap": True,
+                            "color": "#111827",
+                            "margin": "xs",
+                        },
+                    ],
+                }
+            )
+        if len(new_items) > 5:
+            body_contents.append(
+                {
+                    "type": "text",
+                    "text": f"…其餘 {len(new_items) - 5} 則請點下方按鈕查看完整網頁",
+                    "size": "xs",
+                    "color": "#64748B",
+                    "margin": "sm",
+                }
+            )
+
+    if not body_contents:
+        body_contents.append(
+            {
+                "type": "text",
+                "text": "本次巡檢 6 所學校皆無新增公告或急迫期限。",
+                "size": "sm",
+                "wrap": True,
+                "color": "#334155",
+            }
+        )
+
+    flex_bubble = {
+        "type": "bubble",
+        "size": "mega",
+        "header": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#0F172A",
+            "paddingAll": "16px",
+            "contents": [
+                {
+                    "type": "text",
+                    "text": "116 資工所六校考情追蹤",
+                    "color": "#38BDF8",
+                    "size": "xs",
+                    "weight": "bold",
+                },
+                {
+                    "type": "text",
+                    "text": headline,
+                    "color": "#FFFFFF",
+                    "size": "md",
+                    "weight": "bold",
+                    "wrap": True,
+                    "margin": "xs",
+                },
+                {
+                    "type": "text",
+                    "text": f"更新時間：{updated_at_display}",
+                    "color": "#94A3B8",
+                    "size": "xxs",
+                    "margin": "xs",
+                },
+            ],
+        },
+        "body": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "xs",
+            "contents": body_contents,
+        },
+        "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "primary",
+                    "color": "#2563EB",
+                    "height": "sm",
+                    "action": {
+                        "type": "uri",
+                        "label": "查看完整詳細資訊 ↗",
+                        "uri": fallback_url,
+                    },
+                }
+            ],
+        },
+    }
+
+    payload = {
+        "to": user_id,
+        "messages": [
+            {
+                "type": "flex",
+                "altText": headline[:380],
+                "contents": flex_bubble,
+            }
+        ],
+    }
+
+    req = urllib.request.Request(
+        "https://api.line.me/v2/bot/message/push",
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return True, f"LINE push sent (HTTP {resp.status})"
+    except Exception as exc:
+        return False, f"LINE push failed: {exc}"
