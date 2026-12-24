@@ -1,78 +1,13 @@
 {
   "notification_id": "20261224-111540",
-  "updated_at": "2026-12-24T11:15:40+08:00",
-  "updated_at_display": "2026-12-24 11:15",
-  "has_updates": true,
-  "headline": "📌 [資工所] 政大4天後上網確認｜中山4天後印准考證｜中山、陽明交大共3則新公告",
-  "summary_body": "• [政大｜倒數 4 天] 報名資格審核結果公告（14:00 起上網確認）\n• [中山｜倒數 4 天] 開放列印應考證／准考證（17:00 起）\n• [成大｜倒數 6 天] 開放查詢及列印准考證（09:00 起）\n• [中山｜上網確認] 取得「網路報名專用碼」及報名費「繳費帳號」\n• [陽明交大｜招生資訊] 116學年度 報名人數統計表\n• [中山｜招生資訊] 補登網路報名資料",
+  "updated_at": "2026-12-24T11:35:03+08:00",
+  "updated_at_display": "2026-12-24 11:35",
+  "has_updates": false,
+  "headline": "📋 [資工所追蹤] 6 校目前無新增異動",
+  "summary_body": "本次巡檢交大、成大、政大、中央、中興、中山資工所，無新公告或近期提醒。",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
-  "new_count": 3,
-  "urgent_deadline_count": 3,
-  "new_items": [
-    {
-      "school": "陽明交大",
-      "badge": "📢 招生公告",
-      "title": "116學年度 報名人數統計表",
-      "url": "https://exam.nycu.edu.tw/apfiles/action.aspx?id=b291b896-698e-41af-9b1e-c75bbcdcbf8e",
-      "date": "2026-12-21",
-      "action_hint": "陽明交大發布新招生訊息，可點擊連結檢視詳細內容。"
-    },
-    {
-      "school": "中山",
-      "badge": "📢 招生公告",
-      "title": "補登網路報名資料",
-      "url": "http://exam-acad.nsysu.edu.tw/nsysu/master/table/step_rekeyin.php",
-      "date": "2026-12-16",
-      "action_hint": "中山發布新招生訊息，可點擊連結檢視詳細內容。"
-    },
-    {
-      "school": "中山",
-      "badge": "📝 上網確認",
-      "title": "取得「網路報名專用碼」及報名費「繳費帳號」",
-      "url": "https://examsys-acad.nsysu.edu.tw/nsysu/master/netno_get/netnoget_step1.php",
-      "date": "2026-12-01",
-      "action_hint": "需上網確認或辦理手續，請點入查看中山截止時間與操作步驟。"
-    }
-  ],
-  "urgent_deadlines": [
-    {
-      "id": "nccu_qual_check",
-      "school_id": "nccu",
-      "school_name": "政大",
-      "date": "2026-12-28",
-      "time": "14:00",
-      "title": "報名資格審核結果公告（14:00 起上網確認）",
-      "category": "上網確認",
-      "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "務必於 115/12/28 下午 2:00 起至政大招生專區查詢報名資格審核結果。",
-      "days_left": 4,
-      "is_ongoing": false
-    },
-    {
-      "id": "nsysu_admit_card",
-      "school_id": "nsysu",
-      "school_name": "中山",
-      "date": "2026-12-28",
-      "time": "17:00",
-      "title": "開放列印應考證／准考證（17:00 起）",
-      "category": "印准考證",
-      "url": "https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41",
-      "note": "中山不另寄紙本應考證，請自行登入報名系統彩色或黑白列印並核對考區（臺北／高雄）。",
-      "days_left": 4,
-      "is_ongoing": false
-    },
-    {
-      "id": "ncku_admit_card",
-      "school_id": "ncku",
-      "school_name": "成大",
-      "date": "2026-12-30",
-      "time": "09:00",
-      "title": "開放查詢及列印准考證（09:00 起）",
-      "category": "印准考證",
-      "url": "https://campus4.ncku.edu.tw/door/",
-      "note": "請登入成大網路報名系統下載列印准考證並確認考科節次。",
-      "days_left": 6,
-      "is_ongoing": false
-    }
-  ]
+  "new_count": 0,
+  "urgent_deadline_count": 0,
+  "new_items": [],
+  "urgent_deadlines": []
 }

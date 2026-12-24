@@ -7,106 +7,106 @@ X-WR-CALNAME:116 資工所六校考試入學行事曆
 X-WR-TIMEZONE:Asia/Taipei
 BEGIN:VEVENT
 UID:ncu_admit_card_open@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20270131
-SUMMARY:[中央｜印准考證] 開放列印准考證 & 公告考區地點（已開放！）
-DESCRIPTION:中央 115/12/16 10:00 起已開放自行登入網路報名系統列印准考證，現在就可以確認並列印！\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://cis.ncu.edu.tw/ExamRegister/
+SUMMARY:[中央｜印准考證] 開放列印准考證 & 公告考區（開放至 1/30 考前皆可印）
+DESCRIPTION:【開放開始日，非截止日】中央 12/16 10:00 起已開放列印准考證，一路開放到考試前都可以下載，建議提早印出並核對姓名與考科。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://cis.ncu.edu.tw/ExamRegister/
 URL:https://cis.ncu.edu.tw/ExamRegister/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中央｜印准考證] 開放列印准考證 & 公告考區地點（已開放！）
+DESCRIPTION:明天提醒：[中央｜印准考證] 開放列印准考證 & 公告考區（開放至 1/30 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中央｜印准考證] 開放列印准考證 & 公告考區地點（已開放！）
+DESCRIPTION:即將開始：[中央｜印准考證] 開放列印准考證 & 公告考區（開放至 1/30 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nccu_qual_check@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20261228T140000
 DTEND;TZID=Asia/Taipei:20261228T150000
-SUMMARY:[政大｜上網確認] 報名資格審核結果公告（14:00 起上網確認）
-DESCRIPTION:務必於 115/12/28 下午 2:00 起至政大招生專區查詢報名資格審核結果。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
+SUMMARY:[政大｜資格確認] 報名資格審核結果公告（14:00 起上網確認是否有補件問題）
+DESCRIPTION:【影響考試資格】已報名完成者正常都會通過，但務必花 1 分鐘上網確認審核狀態，萬一資料有誤才來得及聯絡補救。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 URL:https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[政大｜上網確認] 報名資格審核結果公告（14:00 起上網確認）
+DESCRIPTION:明天提醒：[政大｜資格確認] 報名資格審核結果公告（14:00 起上網確認是否有補件問題）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[政大｜上網確認] 報名資格審核結果公告（14:00 起上網確認）
+DESCRIPTION:即將開始：[政大｜資格確認] 報名資格審核結果公告（14:00 起上網確認是否有補件問題）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nsysu_admit_card@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
-DTSTART;TZID=Asia/Taipei:20261228T170000
-DTEND;TZID=Asia/Taipei:20261228T180000
-SUMMARY:[中山｜印准考證] 開放列印應考證／准考證（17:00 起）
-DESCRIPTION:中山不另寄紙本應考證，請自行登入報名系統彩色或黑白列印並核對考區（臺北／高雄）。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41
+DTSTAMP:20261224T033509Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20270204
+SUMMARY:[中山｜印准考證] 開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）
+DESCRIPTION:【開放開始日，不是 12/28 截止】12/28 17:00 起開放自行列印，一直到考試前都可下載；學校不寄紙本，考試當天一定要帶去。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41
 URL:https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中山｜印准考證] 開放列印應考證／准考證（17:00 起）
+DESCRIPTION:明天提醒：[中山｜印准考證] 開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中山｜印准考證] 開放列印應考證／准考證（17:00 起）
+DESCRIPTION:即將開始：[中山｜印准考證] 開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_admit_card@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
-DTSTART;TZID=Asia/Taipei:20261230T090000
-DTEND;TZID=Asia/Taipei:20261230T100000
-SUMMARY:[成大｜印准考證] 開放查詢及列印准考證（09:00 起）
-DESCRIPTION:請登入成大網路報名系統下載列印准考證並確認考科節次。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://campus4.ncku.edu.tw/door/
+DTSTAMP:20261224T033509Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20270129
+SUMMARY:[成大｜印准考證] 開始開放列印准考證（09:00 起～1/28 考前皆可印）
+DESCRIPTION:【開放開始日，不是 12/30 截止】12/30 09:00 起開放登入列印，開放至考試前皆可下載，請務必印出並核對考科節次。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://campus4.ncku.edu.tw/door/
 URL:https://campus4.ncku.edu.tw/door/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[成大｜印准考證] 開放查詢及列印准考證（09:00 起）
+DESCRIPTION:明天提醒：[成大｜印准考證] 開始開放列印准考證（09:00 起～1/28 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[成大｜印准考證] 開放查詢及列印准考證（09:00 起）
+DESCRIPTION:即將開始：[成大｜印准考證] 開始開放列印准考證（09:00 起～1/28 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_status_photo_check@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270109
-SUMMARY:[陽明交大｜上網確認] 上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
-DESCRIPTION:官方特別警告：此為非繳費查詢，考生若未於 1/7–1/8 及時上網確認致權益受損，概由考生自行負責！\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://apply.nycu.edu.tw/
+SUMMARY:[陽明交大｜資格確認] 限期上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
+DESCRIPTION:【⚠️ 直接影響考試資格！僅限 1/7–1/8 兩天】萬一大頭照審核未過或報名狀態異常須即時處理，官方明訂未確認致權益受損概由考生負責。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://apply.nycu.edu.tw/
 URL:https://apply.nycu.edu.tw/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[陽明交大｜上網確認] 上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
+DESCRIPTION:明天提醒：[陽明交大｜資格確認] 限期上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[陽明交大｜上網確認] 上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
+DESCRIPTION:即將開始：[陽明交大｜資格確認] 限期上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_seat_announce@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270114T120000
 DTEND;TZID=Asia/Taipei:20270114T130000
 SUMMARY:[成大｜考場查詢] 考前二週公布考場及試場配置表（預定）
-DESCRIPTION:請至成大招生組網頁確認筆試大樓與教室位置。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/406-1044-227148\,r3265.php?Lang=zh-tw
+DESCRIPTION:公布筆試大樓與教室位置，考前上網確認路線即可。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/406-1044-227148\,r3265.php?Lang=zh-tw
 URL:https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -121,68 +121,68 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchu_admit_card@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
-DTSTART;TZID=Asia/Taipei:20270115T090000
-DTEND;TZID=Asia/Taipei:20270115T100000
-SUMMARY:[中興｜印准考證] 開放上網列印准考證（09:00 起）
-DESCRIPTION:請登入中興招生資訊系統列印准考證並同步留意考場配置。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://mewtwo.nchu.edu.tw/enroll/recut_login
+DTSTAMP:20261224T033509Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270203
+SUMMARY:[中興｜印准考證] 開始開放上網列印准考證（09:00 起～2/2 考前皆可印）
+DESCRIPTION:【開放開始日，非截止日】1/15 09:00 起至考前皆可登入列印，考試當天必備。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://mewtwo.nchu.edu.tw/enroll/recut_login
 URL:https://mewtwo.nchu.edu.tw/enroll/recut_login
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中興｜印准考證] 開放上網列印准考證（09:00 起）
+DESCRIPTION:明天提醒：[中興｜印准考證] 開始開放上網列印准考證（09:00 起～2/2 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中興｜印准考證] 開放上網列印准考證（09:00 起）
+DESCRIPTION:即將開始：[中興｜印准考證] 開始開放上網列印准考證（09:00 起～2/2 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nccu_admit_card@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
-DTSTART;TZID=Asia/Taipei:20270115T100000
-DTEND;TZID=Asia/Taipei:20270115T110000
-SUMMARY:[政大｜印准考證] 預定開放自行上網列印准考證（考前約 2–3 週）
-DESCRIPTION:政大不另寄紙本准考證，請留意政大招生專區開放下載公告。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
+DTSTAMP:20261224T033509Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270202
+SUMMARY:[政大｜印准考證] 預定開始開放上網列印准考證（開放至 2/1 考前皆可印）
+DESCRIPTION:【開放開始日，非截止日】政大不另寄紙本准考證，開放後至考前皆可下載列印，考試當天必備。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 URL:https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[政大｜印准考證] 預定開放自行上網列印准考證（考前約 2–3 週）
+DESCRIPTION:明天提醒：[政大｜印准考證] 預定開始開放上網列印准考證（開放至 2/1 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[政大｜印准考證] 預定開放自行上網列印准考證（考前約 2–3 週）
+DESCRIPTION:即將開始：[政大｜印准考證] 預定開始開放上網列印准考證（開放至 2/1 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_admit_card@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
-DTSTART;TZID=Asia/Taipei:20270120T090000
-DTEND;TZID=Asia/Taipei:20270120T100000
-SUMMARY:[陽明交大｜印准考證] 開放至報名系統下載列印准考證
-DESCRIPTION:請至陽明交大報名系統自行下載並列印准考證。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://apply.nycu.edu.tw/
+DTSTAMP:20261224T033509Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270128
+SUMMARY:[陽明交大｜印准考證] 開始開放下載列印准考證（1/20 起～1/27 考前皆可印）
+DESCRIPTION:【開放開始日，非截止日】1/20 起至考前皆可至報名系統列印，考試當天必備。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://apply.nycu.edu.tw/
 URL:https://apply.nycu.edu.tw/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[陽明交大｜印准考證] 開放至報名系統下載列印准考證
+DESCRIPTION:明天提醒：[陽明交大｜印准考證] 開始開放下載列印准考證（1/20 起～1/27 考前皆可印）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[陽明交大｜印准考證] 開放至報名系統下載列印准考證
+DESCRIPTION:即將開始：[陽明交大｜印准考證] 開始開放下載列印准考證（1/20 起～1/27 考前皆可印）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_seat_announce@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270126T120000
 DTEND;TZID=Asia/Taipei:20270126T130000
 SUMMARY:[陽明交大｜考場查詢] 公布筆試試場配置表（筆試前一日）
-DESCRIPTION:請至陽明交大招生資訊網查詢試場大樓與座位配置。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
+DESCRIPTION:請於考前一日上網查詢試場大樓與座位配置。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
 URL:https://exam.nycu.edu.tw/ma-me.html
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -197,7 +197,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncu_seat_announce@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270127T120000
 DTEND;TZID=Asia/Taipei:20270127T130000
 SUMMARY:[中央｜考場查詢] 試場分配表（教室位置）公告
@@ -216,87 +216,87 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270129
-SUMMARY:[陽明交大｜筆試日期] 碩士班考試入學筆試（1/27–1/28）
-DESCRIPTION:資訊聯招多於首日應試，請依准考證為準並攜帶身分證件正本與准考證。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
+SUMMARY:[陽明交大｜筆試日期] 陽明交大筆試日（1/27–1/28，資訊聯招多於首日）
+DESCRIPTION:【必帶】紙本准考證 + 有效身分證件正本，請提前確認交通與試場。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
 URL:https://exam.nycu.edu.tw/ma-me.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[陽明交大｜筆試日期] 碩士班考試入學筆試（1/27–1/28）
+DESCRIPTION:明天提醒：[陽明交大｜筆試日期] 陽明交大筆試日（1/27–1/28，資訊聯招多於首日）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[陽明交大｜筆試日期] 碩士班考試入學筆試（1/27–1/28）
+DESCRIPTION:即將開始：[陽明交大｜筆試日期] 陽明交大筆試日（1/27–1/28，資訊聯招多於首日）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270128T083000
 DTEND;TZID=Asia/Taipei:20270128T093000
-SUMMARY:[成大｜筆試日期] 成大筆試日（成大全校筆試 1/27–1/28，資工所通常於 1/28）
-DESCRIPTION:資工所不開放使用計算機，請核對准考證確認實際節次並攜帶身分證件。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/406-1044-227148\,r3265.php?Lang=zh-tw
+SUMMARY:[成大｜筆試日期] 成大資工所筆試日（1/28）
+DESCRIPTION:【必帶】紙本准考證 + 有效身分證件正本（成大資工所不開放使用計算機）。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/406-1044-227148\,r3265.php?Lang=zh-tw
 URL:https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[成大｜筆試日期] 成大筆試日（成大全校筆試 1/27–1/28，資工所通常於 1/28）
+DESCRIPTION:明天提醒：[成大｜筆試日期] 成大資工所筆試日（1/28）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[成大｜筆試日期] 成大筆試日（成大全校筆試 1/27–1/28，資工所通常於 1/28）
+DESCRIPTION:即將開始：[成大｜筆試日期] 成大資工所筆試日（1/28）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncu_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
-SUMMARY:[中央｜筆試日期] 中央初試筆試日（1/29–1/30，資工類多於 1/29）
-DESCRIPTION:請攜帶准考證及有效身分證件正本準時應試。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
+SUMMARY:[中央｜筆試日期] 中央資工所筆試日（1/29–1/30，資工類多於 1/29）
+DESCRIPTION:【必帶】紙本准考證 + 有效身分證件正本。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
 URL:https://admission.ncu.edu.tw/p/403-1024-598-1.php
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中央｜筆試日期] 中央初試筆試日（1/29–1/30，資工類多於 1/29）
+DESCRIPTION:明天提醒：[中央｜筆試日期] 中央資工所筆試日（1/29–1/30，資工類多於 1/29）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中央｜筆試日期] 中央初試筆試日（1/29–1/30，資工類多於 1/29）
+DESCRIPTION:即將開始：[中央｜筆試日期] 中央資工所筆試日（1/29–1/30，資工類多於 1/29）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_answer_appeal@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270131
-SUMMARY:[陽明交大｜上網確認] 公告各科選擇題答案 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
-DESCRIPTION:如對選擇題答案有疑義須於 1/30 14:00 前依網頁公告提出，2/1 17:00 後公告結果。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
+SUMMARY:[陽明交大｜試務資訊] 選擇題答案公告 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
+DESCRIPTION:如對選擇題答案有疑義才需於 1/30 14:00 前提出，沒有疑義不需操作。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
 URL:https://exam.nycu.edu.tw/ma-me.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[陽明交大｜上網確認] 公告各科選擇題答案 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
+DESCRIPTION:明天提醒：[陽明交大｜試務資訊] 選擇題答案公告 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[陽明交大｜上網確認] 公告各科選擇題答案 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
+DESCRIPTION:即將開始：[陽明交大｜試務資訊] 選擇題答案公告 & 疑義申請（1/29 10:00 ～ 1/30 14:00）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nsysu_seat_announce@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270131T120000
 DTEND;TZID=Asia/Taipei:20270131T130000
 SUMMARY:[中山｜考場查詢] 開放查詢筆試考場及試場分配表（考前 3 天起）
-DESCRIPTION:臺北及高雄考區同步舉行，請於考前確認試場大樓與座位。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
+DESCRIPTION:臺北及高雄考區同步舉行，請確認試場大樓與座位。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 URL:https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -311,68 +311,68 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nccu_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270203
-SUMMARY:[政大｜筆試日期] 政大筆試日（2/1–2/2）
-DESCRIPTION:請依准考證登載節次與試場準時攜帶證件應試。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
+SUMMARY:[政大｜筆試日期] 政大資工（原資科）筆試日（2/1–2/2）
+DESCRIPTION:【必帶】紙本准考證 + 有效身分證件正本。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 URL:https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[政大｜筆試日期] 政大筆試日（2/1–2/2）
+DESCRIPTION:明天提醒：[政大｜筆試日期] 政大資工（原資科）筆試日（2/1–2/2）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[政大｜筆試日期] 政大筆試日（2/1–2/2）
+DESCRIPTION:即將開始：[政大｜筆試日期] 政大資工（原資科）筆試日（2/1–2/2）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchu_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270202T083000
 DTEND;TZID=Asia/Taipei:20270202T093000
-SUMMARY:[中興｜筆試日期] 中興筆試日（2/2）
-DESCRIPTION:請攜帶准考證及有效身分證件正本準時應試。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
+SUMMARY:[中興｜筆試日期] 中興資工甲組筆試日（2/2）
+DESCRIPTION:【必帶】紙本准考證 + 有效身分證件正本。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 URL:https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中興｜筆試日期] 中興筆試日（2/2）
+DESCRIPTION:明天提醒：[中興｜筆試日期] 中興資工甲組筆試日（2/2）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中興｜筆試日期] 中興筆試日（2/2）
+DESCRIPTION:即將開始：[中興｜筆試日期] 中興資工甲組筆試日（2/2）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nsysu_exam@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270203T083000
 DTEND;TZID=Asia/Taipei:20270203T093000
-SUMMARY:[中山｜筆試日期] 中山筆試日（2/3，臺北／高雄考區）
-DESCRIPTION:資工甲／乙組與資安所皆不可使用計算機，請攜帶應考證與身分證件。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
+SUMMARY:[中山｜筆試日期] 中山資工甲組筆試日（2/3，臺北／高雄考區）
+DESCRIPTION:【必帶】紙本應考證 + 有效身分證件正本（資工甲組不可使用計算機）。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 URL:https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中山｜筆試日期] 中山筆試日（2/3，臺北／高雄考區）
+DESCRIPTION:明天提醒：[中山｜筆試日期] 中山資工甲組筆試日（2/3，臺北／高雄考區）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中山｜筆試日期] 中山筆試日（2/3，臺北／高雄考區）
+DESCRIPTION:即將開始：[中山｜筆試日期] 中山資工甲組筆試日（2/3，臺北／高雄考區）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncu_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270218T160000
 DTEND;TZID=Asia/Taipei:20270218T170000
 SUMMARY:[中央｜放榜報到] 初試（筆試）放榜 & 開放成績查詢（16:00）
-DESCRIPTION:初試成績複查期間為 2/18–2/24，一律至報名系統線上申請。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
+DESCRIPTION:初試成績複查期間為 2/18–2/24，上榜後請留意網路報到期程。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
 URL:https://admission.ncu.edu.tw/p/403-1024-598-1.php
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -387,11 +387,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nccu_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270225T140000
 DTEND;TZID=Asia/Taipei:20270225T150000
 SUMMARY:[政大｜放榜報到] 第一梯次放榜（14:00 榜示）
-DESCRIPTION:2/26 寄發成績單暨錄取通知，成績複查截止至 3/4。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
+DESCRIPTION:2/26 寄發成績單，3/4 成績複查截止；正備取須於 4/13 前上網登記報到意願。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 URL:https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -406,11 +406,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270302T120000
 DTEND;TZID=Asia/Taipei:20270302T130000
 SUMMARY:[成大｜放榜報到] 第一梯次放榜 & 開放成績單下載（12:00 起）
-DESCRIPTION:成績複查截止 3/5；正備取生線上報到及意願登記於隔日 3/3 09:00 開始！\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
+DESCRIPTION:隔天 3/3 09:00 就開始正備取生線上報到／意願登記！\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 URL:https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -425,30 +425,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_reg_online@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270303
 DTEND;VALUE=DATE:20270310
-SUMMARY:[成大｜上網確認] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59）
-DESCRIPTION:第一梯次正備取生務必於期限內線上登記，實體報到驗證為 3/12 13:30–16:10。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
+SUMMARY:[成大｜報到截止] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59 截止）
+DESCRIPTION:【⚠️ 直接影響錄取資格！】逾期未線上登記者視同放棄正／備取資格！實體報到驗證為 3/12 13:30–16:10。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 URL:https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[成大｜上網確認] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59）
+DESCRIPTION:明天提醒：[成大｜報到截止] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59 截止）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[成大｜上網確認] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59）
+DESCRIPTION:即將開始：[成大｜報到截止] 正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59 截止）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchu_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270303T120000
 DTEND;TZID=Asia/Taipei:20270303T130000
 SUMMARY:[中興｜放榜報到] 第一梯次放榜日
-DESCRIPTION:放榜後請留意 3/8–3/15 正取生網路報到／備取生入學意願登記。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
+DESCRIPTION:放榜後務必留意 3/8–3/15 正取生網路報到／備取生入學意願登記。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 URL:https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -463,68 +463,68 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nycu_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270305T120000
 DTEND;TZID=Asia/Taipei:20270305T130000
-SUMMARY:[陽明交大｜放榜報到] 第一梯次放榜日（純筆試組別）
-DESCRIPTION:3/9 開放下載成績單、3/11 成績複查截止；請同步查看系所網頁報到日期。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
+SUMMARY:[陽明交大｜放榜報到] 第一梯次放榜日（資訊聯招純筆試）
+DESCRIPTION:3/9 開放下載成績單、3/11 複查截止；放榜後務必留意系所網路報到截止日。\n報考組別：資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）\n官方連結：https://exam.nycu.edu.tw/ma-me.html
 URL:https://exam.nycu.edu.tw/ma-me.html
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[陽明交大｜放榜報到] 第一梯次放榜日（純筆試組別）
+DESCRIPTION:明天提醒：[陽明交大｜放榜報到] 第一梯次放榜日（資訊聯招純筆試）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[陽明交大｜放榜報到] 第一梯次放榜日（純筆試組別）
+DESCRIPTION:即將開始：[陽明交大｜放榜報到] 第一梯次放榜日（資訊聯招純筆試）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nsysu_result_1@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270305T120000
 DTEND;TZID=Asia/Taipei:20270305T130000
-SUMMARY:[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單列印）
-DESCRIPTION:純筆試組別若於本階段放榜請留意系所報到日期（第二階段放榜為 3/24 12:00）。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
+SUMMARY:[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單）
+DESCRIPTION:純筆試組別請留意本階段榜單與後續系所報到截止期限（第二階段為 3/24）。\n報考組別：資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）\n官方連結：https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 URL:https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單列印）
+DESCRIPTION:明天提醒：[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單列印）
+DESCRIPTION:即將開始：[中山｜放榜報到] 第一階段放榜（12:00；17:00 起開放成績單）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchu_reg_online@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270316
-SUMMARY:[中興｜上網確認] 正取生網路報到／備取生入學意願登記（3/8 09:00 ～ 3/15 17:00）
-DESCRIPTION:無論名次為何，有意願就讀者皆須於 3/15 17:00 前上網登記，否則視同放棄！實體繳驗為 4/21–4/22。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://mewtwo.nchu.edu.tw/enroll/recut_login
+SUMMARY:[中興｜報到截止] 正取網路報到／備取入學意願登記（3/8 09:00 ～ 3/15 17:00 截止）
+DESCRIPTION:【⚠️ 直接影響錄取資格！】無論正取或備取，未於 3/15 17:00 前上網登記者一律視同放棄！\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://mewtwo.nchu.edu.tw/enroll/recut_login
 URL:https://mewtwo.nchu.edu.tw/enroll/recut_login
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中興｜上網確認] 正取生網路報到／備取生入學意願登記（3/8 09:00 ～ 3/15 17:00）
+DESCRIPTION:明天提醒：[中興｜報到截止] 正取網路報到／備取入學意願登記（3/8 09:00 ～ 3/15 17:00 截止）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中興｜上網確認] 正取生網路報到／備取生入學意願登記（3/8 09:00 ～ 3/15 17:00）
+DESCRIPTION:即將開始：[中興｜報到截止] 正取網路報到／備取入學意願登記（3/8 09:00 ～ 3/15 17:00 截止）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncu_result_2@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270311T160000
 DTEND;TZID=Asia/Taipei:20270311T170000
 SUMMARY:[中央｜放榜報到] 複試放榜／總放榜（16:00）
-DESCRIPTION:請留意後續網路報到與備取遞補公告。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
+DESCRIPTION:請留意後續網路報到與備取遞補截止公告。\n報考組別：資訊工程學系碩士班（一般組）\n官方連結：https://admission.ncu.edu.tw/p/403-1024-598-1.php
 URL:https://admission.ncu.edu.tw/p/403-1024-598-1.php
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -539,26 +539,26 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ncku_reg_onsite@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270312T133000
 DTEND;TZID=Asia/Taipei:20270312T143000
-SUMMARY:[成大｜放榜報到] 第一梯次正取生實體報到驗證（13:30–16:10）
-DESCRIPTION:請依錄取系所辦公室規定攜帶證件前往驗證。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
+SUMMARY:[成大｜報到截止] 第一梯次正取生實體報到驗證（13:30–16:10）
+DESCRIPTION:【⚠️ 影響錄取資格】正取生須攜帶學歷證件至錄取系所辦公室辦理現場驗證。\n報考組別：資訊工程學系碩士班（690）\n官方連結：https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 URL:https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[成大｜放榜報到] 第一梯次正取生實體報到驗證（13:30–16:10）
+DESCRIPTION:明天提醒：[成大｜報到截止] 第一梯次正取生實體報到驗證（13:30–16:10）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[成大｜放榜報到] 第一梯次正取生實體報到驗證（13:30–16:10）
+DESCRIPTION:即將開始：[成大｜報到截止] 第一梯次正取生實體報到驗證（13:30–16:10）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nsysu_result_2@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270324T120000
 DTEND;TZID=Asia/Taipei:20270324T130000
 SUMMARY:[中山｜放榜報到] 第二階段正式放榜（12:00；17:00 開放成績單）
@@ -577,39 +577,39 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nccu_reg_deadline@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;TZID=Asia/Taipei:20270413T170000
 DTEND;TZID=Asia/Taipei:20270413T180000
-SUMMARY:[政大｜上網確認] 正備取生上網登記報到意願截止（17:00）
-DESCRIPTION:請務必於 4/13 17:00 前上網完成報到意願登記。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
+SUMMARY:[政大｜報到截止] 正備取生上網登記報到意願截止（17:00 截止）
+DESCRIPTION:【⚠️ 直接影響錄取資格！】務必於 4/13 17:00 前上網完成報到意願登記，逾期視同放棄。\n報考組別：資訊工程學系（原資訊科學系）－資訊系統組\n官方連結：https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 URL:https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[政大｜上網確認] 正備取生上網登記報到意願截止（17:00）
+DESCRIPTION:明天提醒：[政大｜報到截止] 正備取生上網登記報到意願截止（17:00 截止）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[政大｜上網確認] 正備取生上網登記報到意願截止（17:00）
+DESCRIPTION:即將開始：[政大｜報到截止] 正備取生上網登記報到意願截止（17:00 截止）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nchu_reg_onsite@cs-grad-tracker-116
-DTSTAMP:20261224T031545Z
+DTSTAMP:20261224T033509Z
 DTSTART;VALUE=DATE:20270421
 DTEND;VALUE=DATE:20270423
-SUMMARY:[中興｜放榜報到] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
-DESCRIPTION:攜帶學歷證件至錄取系所辦公室辦理驗證。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
+SUMMARY:[中興｜報到截止] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
+DESCRIPTION:【⚠️ 影響錄取資格】攜帶學歷證件至錄取系所辦公室辦理驗證。\n報考組別：資訊工程學系碩士班－甲組\n官方連結：https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 URL:https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:明天提醒：[中興｜放榜報到] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
+DESCRIPTION:明天提醒：[中興｜報到截止] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:即將開始：[中興｜放榜報到] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
+DESCRIPTION:即將開始：[中興｜報到截止] 新生實體報到繳驗證件（4/21–4/22，09:00–16:00）
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
