@@ -9,10 +9,12 @@
       "date": "2026-12-16",
       "end_date": "2027-01-30",
       "time": "10:00",
-      "title": "開放列印准考證 & 公告考區地點（已開放！）",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開放列印准考證 & 公告考區（開放至 1/30 考前皆可印）",
       "category": "印准考證",
       "url": "https://cis.ncu.edu.tw/ExamRegister/",
-      "note": "中央 115/12/16 10:00 起已開放自行登入網路報名系統列印准考證，現在就可以確認並列印！"
+      "note": "【開放開始日，非截止日】中央 12/16 10:00 起已開放列印准考證，一路開放到考試前都可以下載，建議提早印出並核對姓名與考科。"
     },
     {
       "id": "nccu_qual_check",
@@ -20,32 +22,40 @@
       "school_name": "政大",
       "date": "2026-12-28",
       "time": "14:00",
-      "title": "報名資格審核結果公告（14:00 起上網確認）",
-      "category": "上網確認",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "報名資格審核結果公告（14:00 起上網確認是否有補件問題）",
+      "category": "資格確認",
       "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "務必於 115/12/28 下午 2:00 起至政大招生專區查詢報名資格審核結果。"
+      "note": "【影響考試資格】已報名完成者正常都會通過，但務必花 1 分鐘上網確認審核狀態，萬一資料有誤才來得及聯絡補救。"
     },
     {
       "id": "nsysu_admit_card",
       "school_id": "nsysu",
       "school_name": "中山",
       "date": "2026-12-28",
+      "end_date": "2027-02-03",
       "time": "17:00",
-      "title": "開放列印應考證／准考證（17:00 起）",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）",
       "category": "印准考證",
       "url": "https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41",
-      "note": "中山不另寄紙本應考證，請自行登入報名系統彩色或黑白列印並核對考區（臺北／高雄）。"
+      "note": "【開放開始日，不是 12/28 截止】12/28 17:00 起開放自行列印，一直到考試前都可下載；學校不寄紙本，考試當天一定要帶去。"
     },
     {
       "id": "ncku_admit_card",
       "school_id": "ncku",
       "school_name": "成大",
       "date": "2026-12-30",
+      "end_date": "2027-01-28",
       "time": "09:00",
-      "title": "開放查詢及列印准考證（09:00 起）",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放列印准考證（09:00 起～1/28 考前皆可印）",
       "category": "印准考證",
       "url": "https://campus4.ncku.edu.tw/door/",
-      "note": "請登入成大網路報名系統下載列印准考證並確認考科節次。"
+      "note": "【開放開始日，不是 12/30 截止】12/30 09:00 起開放登入列印，開放至考試前皆可下載，請務必印出並核對考科節次。"
     },
     {
       "id": "nycu_status_photo_check",
@@ -54,10 +64,12 @@
       "date": "2027-01-07",
       "end_date": "2027-01-08",
       "time": "09:00",
-      "title": "上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）",
-      "category": "上網確認",
+      "importance": "critical",
+      "date_type": "window",
+      "title": "限期上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）",
+      "category": "資格確認",
       "url": "https://apply.nycu.edu.tw/",
-      "note": "官方特別警告：此為非繳費查詢，考生若未於 1/7–1/8 及時上網確認致權益受損，概由考生自行負責！"
+      "note": "【⚠️ 直接影響考試資格！僅限 1/7–1/8 兩天】萬一大頭照審核未過或報名狀態異常須即時處理，官方明訂未確認致權益受損概由考生負責。"
     },
     {
       "id": "ncku_seat_announce",
@@ -65,43 +77,54 @@
       "school_name": "成大",
       "date": "2027-01-14",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "考前二週公布考場及試場配置表（預定）",
       "category": "考場查詢",
       "url": "https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw",
-      "note": "請至成大招生組網頁確認筆試大樓與教室位置。"
+      "note": "公布筆試大樓與教室位置，考前上網確認路線即可。"
     },
     {
       "id": "nchu_admit_card",
       "school_id": "nchu",
       "school_name": "中興",
       "date": "2027-01-15",
+      "end_date": "2027-02-02",
       "time": "09:00",
-      "title": "開放上網列印准考證（09:00 起）",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放上網列印准考證（09:00 起～2/2 考前皆可印）",
       "category": "印准考證",
       "url": "https://mewtwo.nchu.edu.tw/enroll/recut_login",
-      "note": "請登入中興招生資訊系統列印准考證並同步留意考場配置。"
+      "note": "【開放開始日，非截止日】1/15 09:00 起至考前皆可登入列印，考試當天必備。"
     },
     {
       "id": "nccu_admit_card",
       "school_id": "nccu",
       "school_name": "政大",
       "date": "2027-01-15",
+      "end_date": "2027-02-01",
       "time": "10:00",
-      "title": "預定開放自行上網列印准考證（考前約 2–3 週）",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "預定開始開放上網列印准考證（開放至 2/1 考前皆可印）",
       "category": "印准考證",
       "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "政大不另寄紙本准考證，請留意政大招生專區開放下載公告。"
+      "note": "【開放開始日，非截止日】政大不另寄紙本准考證，開放後至考前皆可下載列印，考試當天必備。"
     },
     {
       "id": "nycu_admit_card",
       "school_id": "nycu",
       "school_name": "陽明交大",
       "date": "2027-01-20",
+      "end_date": "2027-01-27",
       "time": "09:00",
-      "title": "開放至報名系統下載列印准考證",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放下載列印准考證（1/20 起～1/27 考前皆可印）",
       "category": "印准考證",
       "url": "https://apply.nycu.edu.tw/",
-      "note": "請至陽明交大報名系統自行下載並列印准考證。"
+      "note": "【開放開始日，非截止日】1/20 起至考前皆可至報名系統列印，考試當天必備。"
     },
     {
       "id": "nycu_seat_announce",
@@ -109,10 +132,12 @@
       "school_name": "陽明交大",
       "date": "2027-01-26",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "公布筆試試場配置表（筆試前一日）",
       "category": "考場查詢",
       "url": "https://exam.nycu.edu.tw/ma-me.html",
-      "note": "請至陽明交大招生資訊網查詢試場大樓與座位配置。"
+      "note": "請於考前一日上網查詢試場大樓與座位配置。"
     },
     {
       "id": "ncu_seat_announce",
@@ -120,6 +145,8 @@
       "school_name": "中央",
       "date": "2027-01-27",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "試場分配表（教室位置）公告",
       "category": "考場查詢",
       "url": "https://admission.ncu.edu.tw/p/403-1024-598-1.php",
@@ -132,10 +159,12 @@
       "date": "2027-01-27",
       "end_date": "2027-01-28",
       "time": "08:30",
-      "title": "碩士班考試入學筆試（1/27–1/28）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "陽明交大筆試日（1/27–1/28，資訊聯招多於首日）",
       "category": "筆試日期",
       "url": "https://exam.nycu.edu.tw/ma-me.html",
-      "note": "資訊聯招多於首日應試，請依准考證為準並攜帶身分證件正本與准考證。"
+      "note": "【必帶】紙本准考證 + 有效身分證件正本，請提前確認交通與試場。"
     },
     {
       "id": "ncku_exam",
@@ -143,10 +172,12 @@
       "school_name": "成大",
       "date": "2027-01-28",
       "time": "08:30",
-      "title": "成大筆試日（成大全校筆試 1/27–1/28，資工所通常於 1/28）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "成大資工所筆試日（1/28）",
       "category": "筆試日期",
       "url": "https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw",
-      "note": "資工所不開放使用計算機，請核對准考證確認實際節次並攜帶身分證件。"
+      "note": "【必帶】紙本准考證 + 有效身分證件正本（成大資工所不開放使用計算機）。"
     },
     {
       "id": "ncu_exam",
@@ -155,10 +186,12 @@
       "date": "2027-01-29",
       "end_date": "2027-01-30",
       "time": "08:30",
-      "title": "中央初試筆試日（1/29–1/30，資工類多於 1/29）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "中央資工所筆試日（1/29–1/30，資工類多於 1/29）",
       "category": "筆試日期",
       "url": "https://admission.ncu.edu.tw/p/403-1024-598-1.php",
-      "note": "請攜帶准考證及有效身分證件正本準時應試。"
+      "note": "【必帶】紙本准考證 + 有效身分證件正本。"
     },
     {
       "id": "nycu_answer_appeal",
@@ -167,10 +200,12 @@
       "date": "2027-01-29",
       "end_date": "2027-01-30",
       "time": "10:00",
-      "title": "公告各科選擇題答案 & 疑義申請（1/29 10:00 ～ 1/30 14:00）",
-      "category": "上網確認",
+      "importance": "normal",
+      "date_type": "window",
+      "title": "選擇題答案公告 & 疑義申請（1/29 10:00 ～ 1/30 14:00）",
+      "category": "試務資訊",
       "url": "https://exam.nycu.edu.tw/ma-me.html",
-      "note": "如對選擇題答案有疑義須於 1/30 14:00 前依網頁公告提出，2/1 17:00 後公告結果。"
+      "note": "如對選擇題答案有疑義才需於 1/30 14:00 前提出，沒有疑義不需操作。"
     },
     {
       "id": "nsysu_seat_announce",
@@ -178,10 +213,12 @@
       "school_name": "中山",
       "date": "2027-01-31",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "開放查詢筆試考場及試場分配表（考前 3 天起）",
       "category": "考場查詢",
       "url": "https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw",
-      "note": "臺北及高雄考區同步舉行，請於考前確認試場大樓與座位。"
+      "note": "臺北及高雄考區同步舉行，請確認試場大樓與座位。"
     },
     {
       "id": "nccu_exam",
@@ -190,10 +227,12 @@
       "date": "2027-02-01",
       "end_date": "2027-02-02",
       "time": "08:30",
-      "title": "政大筆試日（2/1–2/2）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "政大資工（原資科）筆試日（2/1–2/2）",
       "category": "筆試日期",
       "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "請依准考證登載節次與試場準時攜帶證件應試。"
+      "note": "【必帶】紙本准考證 + 有效身分證件正本。"
     },
     {
       "id": "nchu_exam",
@@ -201,10 +240,12 @@
       "school_name": "中興",
       "date": "2027-02-02",
       "time": "08:30",
-      "title": "中興筆試日（2/2）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "中興資工甲組筆試日（2/2）",
       "category": "筆試日期",
       "url": "https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B",
-      "note": "請攜帶准考證及有效身分證件正本準時應試。"
+      "note": "【必帶】紙本准考證 + 有效身分證件正本。"
     },
     {
       "id": "nsysu_exam",
@@ -212,10 +253,12 @@
       "school_name": "中山",
       "date": "2027-02-03",
       "time": "08:30",
-      "title": "中山筆試日（2/3，臺北／高雄考區）",
+      "importance": "critical",
+      "date_type": "exam",
+      "title": "中山資工甲組筆試日（2/3，臺北／高雄考區）",
       "category": "筆試日期",
       "url": "https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw",
-      "note": "資工甲／乙組與資安所皆不可使用計算機，請攜帶應考證與身分證件。"
+      "note": "【必帶】紙本應考證 + 有效身分證件正本（資工甲組不可使用計算機）。"
     },
     {
       "id": "ncu_result_1",
@@ -223,10 +266,12 @@
       "school_name": "中央",
       "date": "2027-02-18",
       "time": "16:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "初試（筆試）放榜 & 開放成績查詢（16:00）",
       "category": "放榜報到",
       "url": "https://admission.ncu.edu.tw/p/403-1024-598-1.php",
-      "note": "初試成績複查期間為 2/18–2/24，一律至報名系統線上申請。"
+      "note": "初試成績複查期間為 2/18–2/24，上榜後請留意網路報到期程。"
     },
     {
       "id": "nccu_result_1",
@@ -234,10 +279,12 @@
       "school_name": "政大",
       "date": "2027-02-25",
       "time": "14:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "第一梯次放榜（14:00 榜示）",
       "category": "放榜報到",
       "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "2/26 寄發成績單暨錄取通知，成績複查截止至 3/4。"
+      "note": "2/26 寄發成績單，3/4 成績複查截止；正備取須於 4/13 前上網登記報到意願。"
     },
     {
       "id": "ncku_result_1",
@@ -245,10 +292,12 @@
       "school_name": "成大",
       "date": "2027-03-02",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "第一梯次放榜 & 開放成績單下載（12:00 起）",
       "category": "放榜報到",
       "url": "https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw",
-      "note": "成績複查截止 3/5；正備取生線上報到及意願登記於隔日 3/3 09:00 開始！"
+      "note": "隔天 3/3 09:00 就開始正備取生線上報到／意願登記！"
     },
     {
       "id": "ncku_reg_online",
@@ -257,10 +306,12 @@
       "date": "2027-03-03",
       "end_date": "2027-03-09",
       "time": "09:00",
-      "title": "正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59）",
-      "category": "上網確認",
+      "importance": "critical",
+      "date_type": "deadline",
+      "title": "正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59 截止）",
+      "category": "報到截止",
       "url": "https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw",
-      "note": "第一梯次正備取生務必於期限內線上登記，實體報到驗證為 3/12 13:30–16:10。"
+      "note": "【⚠️ 直接影響錄取資格！】逾期未線上登記者視同放棄正／備取資格！實體報到驗證為 3/12 13:30–16:10。"
     },
     {
       "id": "nchu_result_1",
@@ -268,10 +319,12 @@
       "school_name": "中興",
       "date": "2027-03-03",
       "time": "12:00",
+      "importance": "high",
+      "date_type": "open",
       "title": "第一梯次放榜日",
       "category": "放榜報到",
       "url": "https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B",
-      "note": "放榜後請留意 3/8–3/15 正取生網路報到／備取生入學意願登記。"
+      "note": "放榜後務必留意 3/8–3/15 正取生網路報到／備取生入學意願登記。"
     },
     {
       "id": "nycu_result_1",
@@ -279,10 +332,12 @@
       "school_name": "陽明交大",
       "date": "2027-03-05",
       "time": "12:00",
-      "title": "第一梯次放榜日（純筆試組別）",
+      "importance": "high",
+      "date_type": "open",
+      "title": "第一梯次放榜日（資訊聯招純筆試）",
       "category": "放榜報到",
       "url": "https://exam.nycu.edu.tw/ma-me.html",
-      "note": "3/9 開放下載成績單、3/11 成績複查截止；請同步查看系所網頁報到日期。"
+      "note": "3/9 開放下載成績單、3/11 複查截止；放榜後務必留意系所網路報到截止日。"
     },
     {
       "id": "nsysu_result_1",
@@ -290,10 +345,12 @@
       "school_name": "中山",
       "date": "2027-03-05",
       "time": "12:00",
-      "title": "第一階段放榜（12:00；17:00 起開放成績單列印）",
+      "importance": "high",
+      "date_type": "open",
+      "title": "第一階段放榜（12:00；17:00 起開放成績單）",
       "category": "放榜報到",
       "url": "https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw",
-      "note": "純筆試組別若於本階段放榜請留意系所報到日期（第二階段放榜為 3/24 12:00）。"
+      "note": "純筆試組別請留意本階段榜單與後續系所報到截止期限（第二階段為 3/24）。"
     },
     {
       "id": "nchu_reg_online",
@@ -302,10 +359,12 @@
       "date": "2027-03-08",
       "end_date": "2027-03-15",
       "time": "09:00",
-      "title": "正取生網路報到／備取生入學意願登記（3/8 09:00 ～ 3/15 17:00）",
-      "category": "上網確認",
+      "importance": "critical",
+      "date_type": "deadline",
+      "title": "正取網路報到／備取入學意願登記（3/8 09:00 ～ 3/15 17:00 截止）",
+      "category": "報到截止",
       "url": "https://mewtwo.nchu.edu.tw/enroll/recut_login",
-      "note": "無論名次為何，有意願就讀者皆須於 3/15 17:00 前上網登記，否則視同放棄！實體繳驗為 4/21–4/22。"
+      "note": "【⚠️ 直接影響錄取資格！】無論正取或備取，未於 3/15 17:00 前上網登記者一律視同放棄！"
     },
     {
       "id": "ncu_result_2",
@@ -313,10 +372,12 @@
       "school_name": "中央",
       "date": "2027-03-11",
       "time": "16:00",
+      "importance": "normal",
+      "date_type": "open",
       "title": "複試放榜／總放榜（16:00）",
       "category": "放榜報到",
       "url": "https://admission.ncu.edu.tw/p/403-1024-598-1.php",
-      "note": "請留意後續網路報到與備取遞補公告。"
+      "note": "請留意後續網路報到與備取遞補截止公告。"
     },
     {
       "id": "ncku_reg_onsite",
@@ -324,10 +385,12 @@
       "school_name": "成大",
       "date": "2027-03-12",
       "time": "13:30",
+      "importance": "critical",
+      "date_type": "deadline",
       "title": "第一梯次正取生實體報到驗證（13:30–16:10）",
-      "category": "放榜報到",
+      "category": "報到截止",
       "url": "https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw",
-      "note": "請依錄取系所辦公室規定攜帶證件前往驗證。"
+      "note": "【⚠️ 影響錄取資格】正取生須攜帶學歷證件至錄取系所辦公室辦理現場驗證。"
     },
     {
       "id": "nsysu_result_2",
@@ -335,6 +398,8 @@
       "school_name": "中山",
       "date": "2027-03-24",
       "time": "12:00",
+      "importance": "normal",
+      "date_type": "open",
       "title": "第二階段正式放榜（12:00；17:00 開放成績單）",
       "category": "放榜報到",
       "url": "https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw",
@@ -346,10 +411,12 @@
       "school_name": "政大",
       "date": "2027-04-13",
       "time": "17:00",
-      "title": "正備取生上網登記報到意願截止（17:00）",
-      "category": "上網確認",
+      "importance": "critical",
+      "date_type": "deadline",
+      "title": "正備取生上網登記報到意願截止（17:00 截止）",
+      "category": "報到截止",
       "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "請務必於 4/13 17:00 前上網完成報到意願登記。"
+      "note": "【⚠️ 直接影響錄取資格！】務必於 4/13 17:00 前上網完成報到意願登記，逾期視同放棄。"
     },
     {
       "id": "nchu_reg_onsite",
@@ -358,10 +425,12 @@
       "date": "2027-04-21",
       "end_date": "2027-04-22",
       "time": "09:00",
+      "importance": "critical",
+      "date_type": "deadline",
       "title": "新生實體報到繳驗證件（4/21–4/22，09:00–16:00）",
-      "category": "放榜報到",
+      "category": "報到截止",
       "url": "https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B",
-      "note": "攜帶學歷證件至錄取系所辦公室辦理驗證。"
+      "note": "【⚠️ 影響錄取資格】攜帶學歷證件至錄取系所辦公室辦理驗證。"
     }
   ]
 }
