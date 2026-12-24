@@ -1,11 +1,11 @@
 {
-  "notification_id": "20261224-104049",
-  "updated_at": "2026-12-24T10:40:49+08:00",
-  "updated_at_display": "2026-12-24 10:40",
+  "notification_id": "20261224-111540",
+  "updated_at": "2026-12-24T11:15:40+08:00",
+  "updated_at_display": "2026-12-24 11:15",
   "has_updates": true,
   "headline": "📌 [資工所] 政大4天後上網確認｜中山4天後印准考證｜中山、陽明交大共3則新公告",
   "summary_body": "• [政大｜倒數 4 天] 報名資格審核結果公告（14:00 起上網確認）\n• [中山｜倒數 4 天] 開放列印應考證／准考證（17:00 起）\n• [成大｜倒數 6 天] 開放查詢及列印准考證（09:00 起）\n• [中山｜上網確認] 取得「網路報名專用碼」及報名費「繳費帳號」\n• [陽明交大｜招生資訊] 116學年度 報名人數統計表\n• [中山｜招生資訊] 補登網路報名資料",
-  "report_url": "file:///C:/Users/berni/.gemini/antigravity/scratch/cs-grad-tracker/docs/index.html",
+  "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
   "new_count": 3,
   "urgent_deadline_count": 3,
   "new_items": [
