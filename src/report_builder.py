@@ -160,18 +160,50 @@ def build_report(
     groups_html = "\n".join(group_chips)
 
     # 2. Urgent cards
+    def _timing_badge(d: dict) -> tuple[str, str]:
+        dl = d["days_left"]
+        dtype = d.get("date_type", "open")
+        if d.get("is_ongoing"):
+            end_s = d.get("end_date", "")
+            end_lbl = f"（至 {end_s[5:]} 考前皆可）" if end_s else ""
+            return "tag-ok", f"🟢 已開放進行中{end_lbl}"
+        if dtype == "open":
+            txt = "今天開始開放" if dl == 0 else f"{dl} 天後開始開放（非截止）"
+            return ("tag-warn" if dl <= 3 else "tag-muted"), f"📅 {txt}（{d['date']}）"
+        if dtype == "deadline":
+            txt = "⚠️ 今天截止！" if dl == 0 else f"⚠️ 截止倒數 {dl} 天"
+            return "tag-danger", f"{txt}（{d['date']}）"
+        if dtype == "window":
+            txt = "🚨 今天起限期確認！" if dl == 0 else f"🚨 {dl} 天後限期確認"
+            return "tag-danger", f"{txt}（{d['date']}）"
+        txt = "✍️ 今天筆試！" if dl == 0 else f"✍️ 筆試倒數 {dl} 天"
+        return ("tag-danger" if dl <= 5 else "tag-warn"), f"{txt}（{d['date']}）"
+
+    def _imp_badge(d: dict) -> str:
+        imp = d.get("importance", "normal")
+        if imp == "critical":
+            return '<span class="tag tag-danger">🔴 最高重要｜影響考試/錄取資格</span>'
+        if imp == "high":
+            return '<span class="tag tag-warn">🟠 重要｜考場/放榜</span>'
+        return '<span class="tag tag-muted">🔵 一般參考</span>'
+
     urgent_cards_html = ""
     if urgent_deadlines or new_items:
         cards = []
-        for d in urgent_deadlines:
-            when_cls = "tag-danger" if d["days_left"] <= 1 else "tag-warn"
-            when_lbl = "就是今天！" if d["days_left"] == 0 else f"倒數 {d['days_left']} 天"
+        imp_rank = {"critical": 0, "high": 1, "normal": 2}
+        sorted_urgent = sorted(
+            urgent_deadlines,
+            key=lambda d: (imp_rank.get(d.get("importance", "normal"), 2), d["days_left"]),
+        )
+        for d in sorted_urgent:
+            when_cls, when_lbl = _timing_badge(d)
             cards.append(
                 f"""
                 <a class="alert-card alert-deadline" href="{_esc(d['url'])}" target="_blank" rel="noopener">
                   <div class="card-top">
                     <span class="school-pill">{_esc(d['school_name'])}</span>
-                    <span class="tag {when_cls}">⏰ {_esc(when_lbl)}（{_esc(d['date'])}）</span>
+                    {_imp_badge(d)}
+                    <span class="tag {when_cls}">{_esc(when_lbl)}</span>
                     <span class="tag tag-cat">{_esc(d['category'])}</span>
                   </div>
                   <div class="card-title">{_esc(d['title'])}</div>
@@ -204,23 +236,7 @@ def build_report(
     # Calendar timeline (include active ongoing items where days_left < 0 but end_date >= today)
     timeline_rows = []
     for d in upcoming_deadlines:
-        dl = d["days_left"]
-        if d.get("is_ongoing"):
-            badge_cls = "tag-ok"
-            dl_txt = "已開放進行中"
-        elif dl == 0:
-            badge_cls = "tag-danger"
-            dl_txt = "今天！"
-        elif dl <= 5:
-            badge_cls = "tag-danger"
-            dl_txt = f"剩 {dl} 天"
-        elif dl <= 14:
-            badge_cls = "tag-warn"
-            dl_txt = f"剩 {dl} 天"
-        else:
-            badge_cls = "tag-muted"
-            dl_txt = f"剩 {dl} 天"
-
+        badge_cls, dl_txt = _timing_badge(d)
         date_disp = d["date"] + (f" ~ {d['end_date'][5:]}" if d.get("end_date") else "")
         time_disp = f" {d['time']}" if d.get("time") else ""
         timeline_rows.append(
@@ -230,7 +246,8 @@ def build_report(
               <div class="tl-body">
                 <div class="tl-head">
                   <span class="school-pill-sm">{_esc(d['school_name'])}</span>
-                  <span class="tag {badge_cls}">{dl_txt}</span>
+                  {_imp_badge(d)}
+                  <span class="tag {badge_cls}">{_esc(dl_txt)}</span>
                   <span class="tag tag-cat">{_esc(d['category'])}</span>
                 </div>
                 <div class="tl-title">{_esc(d['title'])}</div>

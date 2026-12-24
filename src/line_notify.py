@@ -38,23 +38,33 @@ def send_line_flex(
             }
         )
         for d in urgent_deadlines[:4]:
-            when = "今天！" if d["days_left"] == 0 else f"倒數 {d['days_left']} 天"
+            dl = d["days_left"]
+            dtype = d.get("date_type", "open")
+            imp = "🔴最高重要" if d.get("importance") == "critical" else "🟠重要"
+            if dtype == "open":
+                when = "今天起開放" if dl == 0 else f"{dl}天後開始開放(非截止)"
+            elif dtype == "deadline":
+                when = "⚠️今天截止！" if dl == 0 else f"⚠️截止倒數{dl}天"
+            elif dtype == "window":
+                when = "🚨今天起限期確認" if dl == 0 else f"🚨{dl}天後限期確認"
+            else:
+                when = "✍️今天筆試" if dl == 0 else f"✍️筆試倒數{dl}天"
             body_contents.append(
                 {
                     "type": "box",
                     "layout": "vertical",
                     "margin": "sm",
                     "paddingAll": "8px",
-                    "backgroundColor": "#FEF2F2",
+                    "backgroundColor": "#FEF2F2" if d.get("importance") == "critical" else "#FFFBEB",
                     "cornerRadius": "8px",
                     "action": {"type": "uri", "uri": _safe_uri(d.get("url", ""), fallback_url)},
                     "contents": [
                         {
                             "type": "text",
-                            "text": f"[{d['school_name']}・{when}] {d['category']}",
+                            "text": f"{imp}｜{d['school_name']}・{when}",
                             "size": "xs",
                             "weight": "bold",
-                            "color": "#B91C1C",
+                            "color": "#B91C1C" if d.get("importance") == "critical" else "#B45309",
                         },
                         {
                             "type": "text",
