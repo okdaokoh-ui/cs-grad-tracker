@@ -417,7 +417,10 @@ def build_report(
           <div class="hero-sub">116 學年度碩士班【純考試入學】· 六校資工所 24H 雲端追蹤（已排除推甄）</div>
           <h1>{_esc(headline)}</h1>
         </div>
-        <a class="ics-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆 (.ics)</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="ics-btn" style="background:#059669" href="stats.html">📊 116 vs 歷屆報考人數</a>
+          <a class="ics-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆 (.ics)</a>
+        </div>
       </div>
       <div class="hero-meta">
         <span>🕒 最後更新：{_esc(updated_at_display)}（台灣時間）</span>
