@@ -1,0 +1,56 @@
+name: 116 資工所考情每 12 小時自動追蹤
+
+on:
+  schedule:
+    # 台灣時間 (UTC+8) 每天 09:00 與 21:00 -> UTC 01:00 與 13:00
+    - cron: "0 1,13 * * *"
+  workflow_dispatch:
+    inputs:
+      force_notify:
+        description: "強制發送一次測試通知（即使無新公告）"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run 6-university CS grad tracker
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPORT_URL: ${{ vars.REPORT_URL }}
+        run: |
+          if [ "${{ github.event.inputs.force_notify }}" = "true" ]; then
+            python src/tracker.py --force-notify
+          else
+            python src/tracker.py
+          fi
+
+      - name: Commit updated state and report (GitHub Pages)
+        run: |
+          git config user.name "CS Grad Tracker Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/state.json docs/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update 116 CS grad exam tracker ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
+          else
+            echo "No changes to commit."
+          fi
