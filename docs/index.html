@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>116 資工所六校考試入學追蹤看板（不含推甄）</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #0f172a 70%);
+      border: 1px solid #3b82f644;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .hero-sub { color: #93c5fd; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; }
+    .hero h1 { margin: 8px 0 10px; font-size: 22px; line-height: 1.35; }
+    .hero-meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .ics-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #0284c7; color: #fff; text-decoration: none;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .ics-btn:hover { background: #0369a1; }
+    .groups-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 8px; margin-bottom: 24px;
+    }
+    .group-chip {
+      display: flex; align-items: center; gap: 8px; font-size: 13px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; color: #e2e8f0;
+    }
+    .section { margin-bottom: 28px; }
+    .section h2 { font-size: 18px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .alert-card, .news-row, .timeline-item {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .alert-card:hover, .news-row:hover, .timeline-item:hover {
+      transform: translateY(-1px); border-color: var(--accent); background: var(--surface-2);
+    }
+    .alert-deadline { border-left: 4px solid var(--danger); }
+    .alert-new { border-left: 4px solid var(--accent); }
+    .card-top, .news-meta, .tl-head {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px;
+    }
+    .school-pill {
+      background: #2563eb; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; flex-shrink: 0;
+    }
+    .school-pill-sm {
+      background: #334155; color: #f1f5f9; font-size: 12px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+    .tag-new { background: #0284c7; color: #fff; }
+    .tag-danger { background: #dc2626; color: #fff; }
+    .tag-warn { background: #d97706; color: #fff; }
+    .tag-ok { background: #059669; color: #fff; }
+    .tag-muted { background: #334155; color: #cbd5e1; }
+    .tag-cat { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; }
+    .meta-date { color: var(--muted); font-size: 12px; margin-left: auto; }
+    .card-title, .news-title, .tl-title { font-size: 15px; font-weight: 600; color: #f8fafc; }
+    .card-hint, .tl-note { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+    .timeline-item { display: flex; gap: 14px; align-items: flex-start; }
+    .tl-date {
+      min-width: 118px; font-family: ui-monospace, monospace; font-size: 13px;
+      color: var(--accent); font-weight: 700; padding-top: 2px;
+    }
+    .tl-time { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .tl-body { flex: 1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .filter-btn {
+      background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .filter-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .empty-box {
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 18px; color: var(--muted); text-align: center;
+    }
+    .warn-box {
+      background: #451a0366; border: 1px solid #f59e0b66; border-radius: 12px; padding: 14px 16px;
+      font-size: 13px; color: #fde68a;
+    }
+    .warn-box h3 { margin: 0 0 8px; font-size: 14px; }
+    .hidden { display: none !important; }
+    @media (max-width: 600px) {
+      .timeline-item { flex-direction: column; gap: 6px; }
+      .meta-date { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-sub">116 學年度碩士班【純考試入學】· 六校資工所 24H 雲端追蹤（已排除推甄）</div>
+          <h1>📌 [資工所] 政大4天後上網確認｜中山4天後印准考證｜中山、陽明交大共3則新公告</h1>
+        </div>
+        <a class="ics-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆 (.ics)</a>
+      </div>
+      <div class="hero-meta">
+        <span>🕒 最後更新：2026-12-24 10:40（台灣時間）</span>
+        <span>🔄 每 12 小時自動巡檢（09:00 / 21:00）</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>🎯 追蹤報考組別</h2>
+      <div class="groups-grid"><div class="group-chip"><span class="school-pill" style="background:#1d4ed8">陽明交大</span><span>資訊聯招（資科工甲組／網路工程／多媒體工程／數據科學／資訊安全）</span></div>
+<div class="group-chip"><span class="school-pill" style="background:#b91c1c">成大</span><span>資訊工程學系碩士班（690）</span></div>
+<div class="group-chip"><span class="school-pill" style="background:#047857">政大</span><span>資訊工程學系（原資訊科學系）－資訊系統組</span></div>
+<div class="group-chip"><span class="school-pill" style="background:#6d28d9">中央</span><span>資訊工程學系碩士班（一般組）</span></div>
+<div class="group-chip"><span class="school-pill" style="background:#b45309">中興</span><span>資訊工程學系碩士班－甲組</span></div>
+<div class="group-chip"><span class="school-pill" style="background:#0e7490">中山</span><span>資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）</span></div></div>
+    </section>
+
+    <section class="section">
+      <h2>🔥 本次新公告 & 近期必做提醒</h2>
+      
+                <a class="alert-card alert-deadline" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill">政大</span>
+                    <span class="tag tag-warn">⏰ 倒數 4 天（2026-12-28）</span>
+                    <span class="tag tag-cat">上網確認</span>
+                  </div>
+                  <div class="card-title">報名資格審核結果公告（14:00 起上網確認）</div>
+                  <div class="card-hint">務必於 115/12/28 下午 2:00 起至政大招生專區查詢報名資格審核結果。</div>
+                </a>
+                
+
+                <a class="alert-card alert-deadline" href="https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill">中山</span>
+                    <span class="tag tag-warn">⏰ 倒數 4 天（2026-12-28）</span>
+                    <span class="tag tag-cat">印准考證</span>
+                  </div>
+                  <div class="card-title">開放列印應考證／准考證（17:00 起）</div>
+                  <div class="card-hint">中山不另寄紙本應考證，請自行登入報名系統彩色或黑白列印並核對考區（臺北／高雄）。</div>
+                </a>
+                
+
+                <a class="alert-card alert-deadline" href="https://campus4.ncku.edu.tw/door/" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill">成大</span>
+                    <span class="tag tag-warn">⏰ 倒數 6 天（2026-12-30）</span>
+                    <span class="tag tag-cat">印准考證</span>
+                  </div>
+                  <div class="card-title">開放查詢及列印准考證（09:00 起）</div>
+                  <div class="card-hint">請登入成大網路報名系統下載列印准考證並確認考科節次。</div>
+                </a>
+                
+
+                <a class="alert-card alert-new" href="https://examsys-acad.nsysu.edu.tw/nsysu/master/netno_get/netnoget_step1.php" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill" style="background:#0e7490">中山</span>
+                    <span class="tag tag-new">NEW</span>
+                    <span class="tag tag-cat">📝 上網確認</span>
+                    <span class="meta-date">中山 116 碩士班考試系統公告 · 2026-12-01</span>
+                  </div>
+                  <div class="card-title">取得「網路報名專用碼」及報名費「繳費帳號」</div>
+                  <div class="card-hint">💡 需上網確認或辦理手續，請點入查看中山截止時間與操作步驟。</div>
+                </a>
+                
+
+                <a class="alert-card alert-new" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=b291b896-698e-41af-9b1e-c75bbcdcbf8e" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                    <span class="tag tag-new">NEW</span>
+                    <span class="tag tag-cat">📢 招生公告</span>
+                    <span class="meta-date">交大招生組（碩士班考試入學） · 2026-12-21</span>
+                  </div>
+                  <div class="card-title">116學年度 報名人數統計表</div>
+                  <div class="card-hint">💡 陽明交大發布新招生訊息，可點擊連結檢視詳細內容。</div>
+                </a>
+                
+
+                <a class="alert-card alert-new" href="http://exam-acad.nsysu.edu.tw/nsysu/master/table/step_rekeyin.php" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill" style="background:#0e7490">中山</span>
+                    <span class="tag tag-new">NEW</span>
+                    <span class="tag tag-cat">📢 招生公告</span>
+                    <span class="meta-date">中山 116 碩士班考試系統公告 · 2026-12-16</span>
+                  </div>
+                  <div class="card-title">補登網路報名資料</div>
+                  <div class="card-hint">💡 中山發布新招生訊息，可點擊連結檢視詳細內容。</div>
+                </a>
+                
+    </section>
+
+    <section class="section">
+      <h2>📅 116 六校官方公開行事曆（上網確認／印准考證／考場／筆試／放榜／報到）</h2>
+      <div class="filters" id="cal-filters"><button class="filter-btn active" data-filter="all">全部 6 校</button><button class="filter-btn" data-filter="nycu">陽明交大 (18)</button><button class="filter-btn" data-filter="ncku">成大 (8)</button><button class="filter-btn" data-filter="nccu">政大 (9)</button><button class="filter-btn" data-filter="ncu">中央 (3)</button><button class="filter-btn" data-filter="nchu">中興 (4)</button><button class="filter-btn" data-filter="nsysu">中山 (7)</button></div>
+      <div id="cal-list">
+            <a class="timeline-item" data-school="ncu" href="https://cis.ncu.edu.tw/ExamRegister/" target="_blank" rel="noopener">
+              <div class="tl-date">2026-12-16 ~ 01-30<div class="tl-time"> 10:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中央</span>
+                  <span class="tag tag-ok">已開放進行中</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">開放列印准考證 &amp; 公告考區地點（已開放！）</div>
+                <div class="tl-note">中央 115/12/16 10:00 起已開放自行登入網路報名系統列印准考證，現在就可以確認並列印！</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nccu" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2026-12-28<div class="tl-time"> 14:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">政大</span>
+                  <span class="tag tag-danger">剩 4 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">報名資格審核結果公告（14:00 起上網確認）</div>
+                <div class="tl-note">務必於 115/12/28 下午 2:00 起至政大招生專區查詢報名資格審核結果。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nsysu" href="https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41" target="_blank" rel="noopener">
+              <div class="tl-date">2026-12-28<div class="tl-time"> 17:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中山</span>
+                  <span class="tag tag-danger">剩 4 天</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">開放列印應考證／准考證（17:00 起）</div>
+                <div class="tl-note">中山不另寄紙本應考證，請自行登入報名系統彩色或黑白列印並核對考區（臺北／高雄）。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://campus4.ncku.edu.tw/door/" target="_blank" rel="noopener">
+              <div class="tl-date">2026-12-30<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-warn">剩 6 天</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">開放查詢及列印准考證（09:00 起）</div>
+                <div class="tl-note">請登入成大網路報名系統下載列印准考證並確認考科節次。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://apply.nycu.edu.tw/" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-07 ~ 01-08<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-warn">剩 14 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">上網確認「報名狀況（含考生編號）」及「相片審核結果」（1/7–1/8）</div>
+                <div class="tl-note">官方特別警告：此為非繳費查詢，考生若未於 1/7–1/8 及時上網確認致權益受損，概由考生自行負責！</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-14<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-muted">剩 21 天</span>
+                  <span class="tag tag-cat">考場查詢</span>
+                </div>
+                <div class="tl-title">考前二週公布考場及試場配置表（預定）</div>
+                <div class="tl-note">請至成大招生組網頁確認筆試大樓與教室位置。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nchu" href="https://mewtwo.nchu.edu.tw/enroll/recut_login" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-15<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中興</span>
+                  <span class="tag tag-muted">剩 22 天</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">開放上網列印准考證（09:00 起）</div>
+                <div class="tl-note">請登入中興招生資訊系統列印准考證並同步留意考場配置。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nccu" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-15<div class="tl-time"> 10:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">政大</span>
+                  <span class="tag tag-muted">剩 22 天</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">預定開放自行上網列印准考證（考前約 2–3 週）</div>
+                <div class="tl-note">政大不另寄紙本准考證，請留意政大招生專區開放下載公告。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://apply.nycu.edu.tw/" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-20<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-muted">剩 27 天</span>
+                  <span class="tag tag-cat">印准考證</span>
+                </div>
+                <div class="tl-title">開放至報名系統下載列印准考證</div>
+                <div class="tl-note">請至陽明交大報名系統自行下載並列印准考證。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-26<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-muted">剩 33 天</span>
+                  <span class="tag tag-cat">考場查詢</span>
+                </div>
+                <div class="tl-title">公布筆試試場配置表（筆試前一日）</div>
+                <div class="tl-note">請至陽明交大招生資訊網查詢試場大樓與座位配置。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncu" href="https://admission.ncu.edu.tw/p/403-1024-598-1.php" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-27<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中央</span>
+                  <span class="tag tag-muted">剩 34 天</span>
+                  <span class="tag tag-cat">考場查詢</span>
+                </div>
+                <div class="tl-title">試場分配表（教室位置）公告</div>
+                <div class="tl-note">請至中央大學招生資訊網確認實際應試教室位置。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-27 ~ 01-28<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-muted">剩 34 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">碩士班考試入學筆試（1/27–1/28）</div>
+                <div class="tl-note">資訊聯招多於首日應試，請依准考證為準並攜帶身分證件正本與准考證。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-28<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-muted">剩 35 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">成大筆試日（成大全校筆試 1/27–1/28，資工所通常於 1/28）</div>
+                <div class="tl-note">資工所不開放使用計算機，請核對准考證確認實際節次並攜帶身分證件。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncu" href="https://admission.ncu.edu.tw/p/403-1024-598-1.php" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-29 ~ 01-30<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中央</span>
+                  <span class="tag tag-muted">剩 36 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">中央初試筆試日（1/29–1/30，資工類多於 1/29）</div>
+                <div class="tl-note">請攜帶准考證及有效身分證件正本準時應試。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-29 ~ 01-30<div class="tl-time"> 10:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-muted">剩 36 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">公告各科選擇題答案 &amp; 疑義申請（1/29 10:00 ～ 1/30 14:00）</div>
+                <div class="tl-note">如對選擇題答案有疑義須於 1/30 14:00 前依網頁公告提出，2/1 17:00 後公告結果。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nsysu" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-01-31<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中山</span>
+                  <span class="tag tag-muted">剩 38 天</span>
+                  <span class="tag tag-cat">考場查詢</span>
+                </div>
+                <div class="tl-title">開放查詢筆試考場及試場分配表（考前 3 天起）</div>
+                <div class="tl-note">臺北及高雄考區同步舉行，請於考前確認試場大樓與座位。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nccu" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-02-01 ~ 02-02<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">政大</span>
+                  <span class="tag tag-muted">剩 39 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">政大筆試日（2/1–2/2）</div>
+                <div class="tl-note">請依准考證登載節次與試場準時攜帶證件應試。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B" target="_blank" rel="noopener">
+              <div class="tl-date">2027-02-02<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中興</span>
+                  <span class="tag tag-muted">剩 40 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">中興筆試日（2/2）</div>
+                <div class="tl-note">請攜帶准考證及有效身分證件正本準時應試。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nsysu" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-02-03<div class="tl-time"> 08:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中山</span>
+                  <span class="tag tag-muted">剩 41 天</span>
+                  <span class="tag tag-cat">筆試日期</span>
+                </div>
+                <div class="tl-title">中山筆試日（2/3，臺北／高雄考區）</div>
+                <div class="tl-note">資工甲／乙組與資安所皆不可使用計算機，請攜帶應考證與身分證件。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncu" href="https://admission.ncu.edu.tw/p/403-1024-598-1.php" target="_blank" rel="noopener">
+              <div class="tl-date">2027-02-18<div class="tl-time"> 16:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中央</span>
+                  <span class="tag tag-muted">剩 56 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">初試（筆試）放榜 &amp; 開放成績查詢（16:00）</div>
+                <div class="tl-note">初試成績複查期間為 2/18–2/24，一律至報名系統線上申請。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nccu" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-02-25<div class="tl-time"> 14:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">政大</span>
+                  <span class="tag tag-muted">剩 63 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一梯次放榜（14:00 榜示）</div>
+                <div class="tl-note">2/26 寄發成績單暨錄取通知，成績複查截止至 3/4。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-02<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-muted">剩 68 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一梯次放榜 &amp; 開放成績單下載（12:00 起）</div>
+                <div class="tl-note">成績複查截止 3/5；正備取生線上報到及意願登記於隔日 3/3 09:00 開始！</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-03 ~ 03-09<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-muted">剩 69 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">正備取生線上報到及意願登記（3/3 09:00 ～ 3/9 23:59）</div>
+                <div class="tl-note">第一梯次正備取生務必於期限內線上登記，實體報到驗證為 3/12 13:30–16:10。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-03<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中興</span>
+                  <span class="tag tag-muted">剩 69 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一梯次放榜日</div>
+                <div class="tl-note">放榜後請留意 3/8–3/15 正取生網路報到／備取生入學意願登記。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-05<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">陽明交大</span>
+                  <span class="tag tag-muted">剩 71 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一梯次放榜日（純筆試組別）</div>
+                <div class="tl-note">3/9 開放下載成績單、3/11 成績複查截止；請同步查看系所網頁報到日期。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nsysu" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-05<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中山</span>
+                  <span class="tag tag-muted">剩 71 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一階段放榜（12:00；17:00 起開放成績單列印）</div>
+                <div class="tl-note">純筆試組別若於本階段放榜請留意系所報到日期（第二階段放榜為 3/24 12:00）。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nchu" href="https://mewtwo.nchu.edu.tw/enroll/recut_login" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-08 ~ 03-15<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中興</span>
+                  <span class="tag tag-muted">剩 74 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">正取生網路報到／備取生入學意願登記（3/8 09:00 ～ 3/15 17:00）</div>
+                <div class="tl-note">無論名次為何，有意願就讀者皆須於 3/15 17:00 前上網登記，否則視同放棄！實體繳驗為 4/21–4/22。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncu" href="https://admission.ncu.edu.tw/p/403-1024-598-1.php" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-11<div class="tl-time"> 16:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中央</span>
+                  <span class="tag tag-muted">剩 77 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">複試放榜／總放榜（16:00）</div>
+                <div class="tl-note">請留意後續網路報到與備取遞補公告。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-12<div class="tl-time"> 13:30</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">成大</span>
+                  <span class="tag tag-muted">剩 78 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第一梯次正取生實體報到驗證（13:30–16:10）</div>
+                <div class="tl-note">請依錄取系所辦公室規定攜帶證件前往驗證。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nsysu" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-03-24<div class="tl-time"> 12:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中山</span>
+                  <span class="tag tag-muted">剩 90 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">第二階段正式放榜（12:00；17:00 開放成績單）</div>
+                <div class="tl-note">請留意後續正取生報到與備取遞補期限。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nccu" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="tl-date">2027-04-13<div class="tl-time"> 17:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">政大</span>
+                  <span class="tag tag-muted">剩 110 天</span>
+                  <span class="tag tag-cat">上網確認</span>
+                </div>
+                <div class="tl-title">正備取生上網登記報到意願截止（17:00）</div>
+                <div class="tl-note">請務必於 4/13 17:00 前上網完成報到意願登記。</div>
+              </div>
+            </a>
+            
+
+            <a class="timeline-item" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B" target="_blank" rel="noopener">
+              <div class="tl-date">2027-04-21 ~ 04-22<div class="tl-time"> 09:00</div></div>
+              <div class="tl-body">
+                <div class="tl-head">
+                  <span class="school-pill-sm">中興</span>
+                  <span class="tag tag-muted">剩 118 天</span>
+                  <span class="tag tag-cat">放榜報到</span>
+                </div>
+                <div class="tl-title">新生實體報到繳驗證件（4/21–4/22，09:00–16:00）</div>
+                <div class="tl-note">攜帶學歷證件至錄取系所辦公室辦理驗證。</div>
+              </div>
+            </a>
+            </div>
+    </section>
+
+    <section class="section">
+      <h2>🏫 六校官方考試入學公告總覽（點擊直達官網原文）</h2>
+      <div class="filters" id="news-filters"><button class="filter-btn active" data-filter="all">全部 6 校</button><button class="filter-btn" data-filter="nycu">陽明交大 (18)</button><button class="filter-btn" data-filter="ncku">成大 (8)</button><button class="filter-btn" data-filter="nccu">政大 (9)</button><button class="filter-btn" data-filter="ncu">中央 (3)</button><button class="filter-btn" data-filter="nchu">中興 (4)</button><button class="filter-btn" data-filter="nsysu">中山 (7)</button></div>
+      <div id="news-list">
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=b291b896-698e-41af-9b1e-c75bbcdcbf8e" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                <span class="tag tag-new">NEW</span>
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-12-21 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 報名人數統計表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="http://exam-acad.nsysu.edu.tw/nsysu/master/table/step_rekeyin.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                <span class="tag tag-new">NEW</span>
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-12-16 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">補登網路報名資料</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="https://examsys-acad.nsysu.edu.tw/nsysu/master/netno_get/netnoget_step1.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                <span class="tag tag-new">NEW</span>
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">2026-12-01 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">取得「網路報名專用碼」及報名費「繳費帳號」</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="http://140.117.152.42/photoup/login.asp?examno=41" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-12-01 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">考生照片上傳（亦可自報名系統上傳）</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="https://exam-acad.nsysu.edu.tw/nsysu/master/table/step1.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">2026-12-01 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">--&gt; 報名登錄（含個人報名進度清單） 〔已完成報名登錄者〕</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：各系所班組實際招生名額以教育部核定為準</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：本招生報名須上傳證件照電子檔，請先準備簡章說明中符合規定之相片檔</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=ebe3e02d-22f7-4874-ad40-4f39d094972d" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：推薦函(樣張)</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=dac4c333-9576-43d6-af99-51a76ec78db8" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：工作經歷表(在職生必繳)</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=b1eb291b-1ede-4bd4-914e-839d717175d9" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：考生背景資料調查表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=87e74d66-6e06-4bc9-a833-ae7826fe6240" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：報名資格審查認定申請書(入學大學同等學力認定標準第六條)[請於115年12月1日前寄至各系所班組審核]</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=9fd8c396-d2b5-4d52-bb4f-6abb8685f705" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">🎓 放榜成績</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：成績複查申請書</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=d99264e7-fafb-41ca-8a7a-9770c623da25" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">🏫 考場座位</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：新竹市住宿資訊及國立陽明交通大學新竹光復校區交通路線資訊</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://www.esunbank.com/zh-tw/about/locations/branch" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：玉山銀行服務據點</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://depart.moe.edu.tw/ed2500/News.aspx?n=E8380E03A0E16960&amp;sms=D2E10027BB4EC183" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：教育部外國大學參考名冊查詢系統</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=f94ab280-0906-4a5b-a1b6-00b8fbb253db" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：◎ 退費申請表-重複繳費</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=9640b3d8-1776-4d9a-94e7-e2b6015f4d16" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：◎ 退費申請表-報名資格未符規定</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=bb49f9d2-1326-4929-8b57-35436a4b8e31" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：持境外學歷報名時無法繳驗入出境紀錄切結書</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=963c907c-5710-45d6-ba0e-0bc740be81b4" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：切結書</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=c185871f-0686-40f1-8533-68f553b38e92" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：放棄聲明書</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=60807217-19bb-4507-bb92-f49478a0d598" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：學位證書延後繳交證明書</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nycu" href="https://exam.nycu.edu.tw/apfiles/action.aspx?id=c8ba6de7-676f-4fbb-9270-d3d1b1e6c557" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#1d4ed8">陽明交大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-09 · 交大招生組（碩士班考試入學）</span>
+              </div>
+              <div class="news-title">116學年度 招生簡章及相關表格：碩士班考試入學招生Q&amp;A</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2026-11-06 · 成大招生組（招生最新公告）</span>
+              </div>
+              <div class="news-title">116學年度碩士班考試(含在職專班)招生簡章及相關資訊公告</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.cs.nccu.edu.tw/web/news/news_in.jsp?np_no=NP1667464653282" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2022-11-03 · 政大資科／資工系（最新公告）</span>
+              </div>
+              <div class="news-title">2023 TIGP 招生</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.cs.nccu.edu.tw/web/news/news_in.jsp?np_no=NP1640332476436" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2021-12-24 · 政大資科／資工系（最新公告）</span>
+              </div>
+              <div class="news-title">日本京都先端科學大學工程學士、碩士英語班招生</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.cs.nccu.edu.tw/web/news/news_in.jsp?np_no=NP1639533264727" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2021-12-15 · 政大資科／資工系（最新公告）</span>
+              </div>
+              <div class="news-title">IBM 2022 Campus Hire 校園座談會報名表 (政大場)</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.cs.nccu.edu.tw/web/news/news_in.jsp?np_no=NP1631518239108" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">2021-09-13 · 政大資科／資工系（最新公告）</span>
+              </div>
+              <div class="news-title">110大學儲備軍管訓練團ROTC招生</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-294058,r3380.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">116考試 · 成大 116 碩士班考試專屬公告頁</span>
+              </div>
+              <div class="news-title">碩士班報到相關QA</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-261302,r3380.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大 116 碩士班考試專屬公告頁</span>
+              </div>
+              <div class="news-title">碩士班(含在職專班)考試相關QA</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/var/file/44/1044/img/4427/409937417.pdf" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大 116 碩士班考試專屬公告頁</span>
+              </div>
+              <div class="news-title">整本簡章內容</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/var/file/44/1044/img/4427/744139257.pdf" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大 116 碩士班考試專屬公告頁</span>
+              </div>
+              <div class="news-title">可使用計算機之系所及考試科目一覽表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/var/file/44/1044/img/4427/207880812.pdf" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大 116 碩士班考試專屬公告頁</span>
+              </div>
+              <div class="news-title">低收入戶、中低收入戶報名費優待申請表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-227233,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大招生組（碩士班招生）</span>
+              </div>
+              <div class="news-title">本校碩(含碩士在職專班)博士班各系所招生核定名額分配表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncku" href="https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b91c1c">成大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 成大招生組（碩士班招生）</span>
+              </div>
+              <div class="news-title">碩士班(含在職專班)</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.nccu.edu.tw/p/406-1000-24547,r122.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 政大招生專區（碩士班招生）</span>
+              </div>
+              <div class="news-title">政大116學年度碩士班暨碩士在職專班招生考試網路報名訊息</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.nccu.edu.tw/p/406-1000-24328,r122.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 政大招生專區（碩士班招生）</span>
+              </div>
+              <div class="news-title">政大116學年度碩士班暨碩士在職專班招生考試網路報名訊息</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.nccu.edu.tw/p/406-1000-24245,r122.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 政大招生專區（碩士班招生）</span>
+              </div>
+              <div class="news-title">政大116學年度碩士班招生簡章</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.nccu.edu.tw/p/406-1000-24919,r125.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 政大招生專區（最新招生公告）</span>
+              </div>
+              <div class="news-title">116學年度碩士原住民專班招生簡章</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nccu" href="https://www.nccu.edu.tw/p/406-1000-24677,r125.php?Lang=zh-tw" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#047857">政大</span>
+                
+                <span class="tag tag-cat">🎓 放榜成績</span>
+                <span class="meta-date">116考試 · 政大招生專區（最新招生公告）</span>
+              </div>
+              <div class="news-title">116學年度國際金融學院第六屆第一期國際金融碩士學位學程招生考試「成績查詢」及「成績複查」說明</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncu" href="https://admission.ncu.edu.tw/p/406-1024-13868,r598.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#6d28d9">中央</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中央招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">【碩士班】 116學年度碩士班考試入學系所考區分配表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncu" href="https://admission.ncu.edu.tw/p/406-1024-13867,r598.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#6d28d9">中央</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中央招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">【碩士班】 116學年度碩士班考試入學報名人數統計表</div>
+            </a>
+            
+
+            <a class="news-row" data-school="ncu" href="https://admission.ncu.edu.tw/p/406-1024-13865,r598.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#6d28d9">中央</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中央招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">【碩士班】 116學年度碩士班考試入學招生簡章</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/NewsDetail-master.aspx?categoryc=1&amp;examc=B&amp;postid=B00004" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b45309">中興</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中興招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">2026/12/14 116學年度碩士班考試入學招生報名人數公告</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/NewsDetail-master.aspx?categoryc=1&amp;examc=B&amp;postid=B00003" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b45309">中興</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中興招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">2026/11/24 116學年度碩士班考試入學招生報名說明</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/NewsDetail-master.aspx?categoryc=1&amp;examc=B&amp;postid=B00002" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b45309">中興</span>
+                
+                <span class="tag tag-cat">⚠️ 重要異動</span>
+                <span class="meta-date">116考試 · 中興招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">2026/11/04 116學年度碩士班考試入學招生簡章更正公告</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nchu" href="https://recruit.nchu.edu.tw/grade-exam/master/NewsDetail-master.aspx?categoryc=1&amp;examc=B&amp;postid=B00001" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#b45309">中興</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中興招生網（碩士班考試）</span>
+              </div>
+              <div class="news-title">2026/10/20 116學年度碩士班考試入學招生公告</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="https://examsys-acad.nsysu.edu.tw/main/application_process.pdf" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                
+                <span class="tag tag-cat">📢 招生公告</span>
+                <span class="meta-date">116考試 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">招生考試報名系統簡易參考流程</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="https://examsys-acad.nsysu.edu.tw/nsysu/master/table/table_checkinput_user.php" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                
+                <span class="tag tag-cat">📝 上網確認</span>
+                <span class="meta-date">116考試 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">已完成報名登錄者查詢</div>
+            </a>
+            
+
+            <a class="news-row" data-school="nsysu" href="https://examsys-acad.nsysu.edu.tw/main/101master_notice.pdf" target="_blank" rel="noopener">
+              <div class="news-meta">
+                <span class="school-pill" style="background:#0e7490">中山</span>
+                
+                <span class="tag tag-cat">⚠️ 重要異動</span>
+                <span class="meta-date">116考試 · 中山 116 碩士班考試系統公告</span>
+              </div>
+              <div class="news-title">公告本校101學年度碩士班考試入學招生網路報名日期延長至101年1月4日(星期三)</div>
+            </a>
+            </div>
+    </section>
+
+    
+  </div>
+
+  <script>
+    function bindFilter(containerId, itemSelector) {
+      const wrap = document.getElementById(containerId);
+      const buttons = wrap.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll(itemSelector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.filter;
+          items.forEach(el => {
+            el.classList.toggle('hidden', target !== 'all' && el.dataset.school !== target);
+          });
+        });
+      });
+    }
+    bindFilter('cal-filters', '#cal-list .timeline-item');
+    bindFilter('news-filters', '#news-list .news-row');
+  </script>
+</body>
+</html>
