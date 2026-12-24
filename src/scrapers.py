@@ -60,6 +60,48 @@ EXCLUDE_KEYWORDS = [
     "台聯大",
     "台灣聯合大學",
     "臺灣聯合大學",
+    "原住民專班",
+    "國際金融學院",
+    "ROTC",
+    "TIGP",
+    "Campus Hire",
+    "座談會",
+    "英語班",
+]
+
+# Already completed registration & payment -> exclude pre-deadline application boilerplate
+POST_REG_EXCLUDE = [
+    "補登網路報名",
+    "網路報名專用碼",
+    "繳費帳號",
+    "繳費期限",
+    "繳交報名費",
+    "報名費",
+    "低收入戶",
+    "中低收入戶",
+    "網路報名訊息",
+    "報名說明",
+    "報名日期",
+    "報名方式",
+    "報名須上傳",
+    "報名系統簡易參考流程",
+    "報名登錄（含個人報名進度清單）",
+    "照片上傳（亦可自報名系統上傳）",
+    "推薦函",
+    "工作經歷表",
+    "考生背景資料調查表",
+    "報名資格審查認定申請書",
+    "玉山銀行",
+    "外國大學參考名冊",
+    "退費申請表",
+    "切結書",
+    "放棄聲明書",
+    "學位證書延後繳交",
+    "招生Q&A",
+    "相關QA",
+    "整本簡章",
+    "實際招生名額以教育部核定為準",
+    "核定名額分配表",
 ]
 
 PRE_RESULT_RECOMMENDATION_TERMS = [
@@ -139,9 +181,10 @@ def is_relevant(title: str, scope: str, item_date: str = "") -> bool:
     if len(t) < 5:
         return False
 
-    # Filter out old academic years unless 116 is also mentioned
-    if "116" not in t and any(y in t for y in OLD_YEARS):
-        return False
+    # Filter out any old academic year (100-115學年度 or 201x/2020-2025) unless 116 is explicitly mentioned
+    if "116" not in t:
+        if re.search(r"(?:10\d|11[0-5])學年度", t) or re.search(r"20(?:1\d|2[0-5])", t):
+            return False
 
     # Strictly filter out 推甄 / 甄試 and other irrelevant notices
     for bad in EXCLUDE_KEYWORDS:
@@ -150,6 +193,19 @@ def is_relevant(title: str, scope: str, item_date: str = "") -> bool:
             if bad in ("甄試", "推甄") and "考試入學" in t:
                 continue
             return False
+
+    # Exclude already-completed registration, payment, and form-filling boilerplate
+    for reg_noise in POST_REG_EXCLUDE:
+        if reg_noise in t:
+            return False
+
+    # Exclude static brochure download notices unless it's a correction/update (更正/異動)
+    if "簡章" in t and not any(k in t for k in ("更正", "異動", "勘誤", "修正", "調整")):
+        return False
+
+    # Exclude generic registration-period announcement titles (e.g., "116學年度碩士班考試入學招生公告")
+    if re.search(r"考試入學招生公告$", t) or t in ("碩士班(含在職專班)",):
+        return False
 
     # Exclude pure 在職專班 unless it says 含在職專班 / 含碩士在職專班 / 暨碩士在職專班
     if (
