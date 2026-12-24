@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>116 vs 歷屆（113–115）六校資工所報考人數比較表</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+      --good: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 20px 14px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b, #0f172a 72%);
+      border: 1px solid #10b98155;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .hero-sub { color: #6ee7b7; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+    .hero h1 { margin: 6px 0 8px; font-size: 22px; line-height: 1.35; }
+    .hero-desc { color: #cbd5e1; font-size: 14px; margin: 0; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+      text-decoration: none; padding: 8px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .nav-btn:hover { background: #334155; border-color: var(--accent); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; margin: 4px 0 2px; color: #f8fafc; }
+    .kpi-sub { font-size: 12px; font-weight: 700; color: #34d399; }
+    .section { margin-bottom: 26px; }
+    .section h2 { font-size: 18px; margin: 0 0 12px; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #172033; color: #94a3b8; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-2); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "Segoe UI", monospace; }
+    .num-116 { font-weight: 800; font-size: 15px; color: #38bdf8; }
+    .school-name { font-weight: 800; color: #fff; }
+    .group-sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; white-space: nowrap;
+    }
+    .pill-down { background: #064e3b; color: #34d399; border: 1px solid #10b98166; }
+    .pill-wait { background: #334155; color: #cbd5e1; border: 1px solid #475569; }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .school-badge {
+      color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    }
+    .card-group { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #f1f5f9; }
+    .bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .bar-yr { width: 34px; color: var(--muted); font-weight: 700; }
+    .bar-track { flex: 1; height: 14px; background: #0f172a; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 6px; transition: width .3s ease; }
+    .bar-val { width: 52px; text-align: right; font-family: ui-monospace, monospace; font-weight: 700; }
+    .card-note { font-size: 12.5px; color: #cbd5e1; background: #0f172a88; padding: 9px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .src-link { color: var(--accent); font-size: 12px; text-decoration: none; font-weight: 600; }
+    .src-link:hover { text-decoration: underline; }
+    .footer-note { font-size: 12px; color: var(--muted); margin-top: 20px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-sub">116 學年度碩士班【純考試入學】· 官方數據核對版</div>
+          <h1>📊 六校資工所 116 vs 歷屆（113–115）報考人數比較表</h1>
+        </div>
+        <a class="nav-btn" href="index.html">← 回考情追蹤與行事曆</a>
+      </div>
+      <p class="hero-desc">
+        好消息：目前已公布 116 學年度報考人數的 4 所學校（交大、成大、中央、中興），今年人數<strong>全數較 115 學年度大減 17%～31%</strong>！政大與中山預計 12 月底～1 月初公布，追蹤系統會自動盯盤更新。
+      </p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">陽明交大 資訊聯招</div>
+        <div class="kpi-val">1,622 人</div>
+        <div class="kpi-sub">▼ 較 115 減 728 人 (-31.0%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">成大 資工所 (690)</div>
+        <div class="kpi-val">1,610 人</div>
+        <div class="kpi-sub">▼ 較 115 聯招減 346 人 (-17.7%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">中央 資工類</div>
+        <div class="kpi-val">1,764 人</div>
+        <div class="kpi-sub">▼ 較 115 減 370 人 (-17.3%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">中興 資工甲組 (891)</div>
+        <div class="kpi-val">1,532 人</div>
+        <div class="kpi-sub">▼ 較 115 減 336 人 (-18.0%)</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📋 六校歷屆報考人數總表（精準對應你的報考組別）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>學校與報考組別</th>
+              <th class="num">113 學年度</th>
+              <th class="num">114 學年度</th>
+              <th class="num">115 學年度</th>
+              <th class="num">116 學年度（今年）</th>
+              <th class="num">116 vs 115 變動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="school-name">陽明交大</span>
+                <span class="group-sub">810 資訊聯招（資科工甲／網工／多媒體／數據／資安）</span>
+              </td>
+              <td class="num">2,448</td>
+              <td class="num">1,751</td>
+              <td class="num">2,350</td>
+              <td class="num num-116">1,622</td>
+              <td class="num"><span class="pill pill-down">▼ -728 (-31.0%)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="school-name">成功大學</span>
+                <span class="group-sub">690 資訊工程學系（116 改單招；113–115 為 VB0 資訊聯招）</span>
+              </td>
+              <td class="num">1,463*</td>
+              <td class="num">2,362*</td>
+              <td class="num">1,956*</td>
+              <td class="num num-116">1,610</td>
+              <td class="num"><span class="pill pill-down">▼ -346 (-17.7%)*</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="school-name">政治大學</span>
+                <span class="group-sub">資工系資訊系統組（113–115 為 8611 資科系資科工組）</span>
+              </td>
+              <td class="num">321</td>
+              <td class="num">851</td>
+              <td class="num">316</td>
+              <td class="num"><span class="pill pill-wait">尚未公布</span></td>
+              <td class="num"><span class="pill pill-wait">待 12/28 後公告</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="school-name">中央大學</span>
+                <span class="group-sub">資工類聯招（含資工一般組／軟工／AI）</span>
+              </td>
+              <td class="num">2,340</td>
+              <td class="num">2,544</td>
+              <td class="num">2,134</td>
+              <td class="num num-116">1,764</td>
+              <td class="num"><span class="pill pill-down">▼ -370 (-17.3%)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="school-name">中興大學</span>
+                <span class="group-sub">891 資訊工程學系 甲組（一般生）</span>
+              </td>
+              <td class="num">1,383</td>
+              <td class="num">1,870</td>
+              <td class="num">1,868</td>
+              <td class="num num-116">1,532</td>
+              <td class="num"><span class="pill pill-down">▼ -336 (-18.0%)</span></td>
+            </tr>
+            <tr>
+              <td>
+                <span class="school-name">中山大學</span>
+                <span class="group-sub">資訊工程學系碩士班 甲組（一般生）</span>
+              </td>
+              <td class="num">1,386</td>
+              <td class="num">1,575</td>
+              <td class="num">1,376</td>
+              <td class="num"><span class="pill pill-wait">尚未公布</span></td>
+              <td class="num"><span class="pill pill-wait">待 12 月底公告</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>📈 各校四年趨勢圖 & 官方資料細節</h2>
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#1d4ed8">陽明交大</span>
+            <span class="pill pill-down">近 4 年新低 (-31.0%)</span>
+          </div>
+          <div class="card-group">810 資訊聯招</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">2,448</span></div>
+            <div class="bar-row"><span class="bar-yr">114</span><div class="bar-track"><div class="bar-fill" style="width:71.5%;background:#64748b"></div></div><span class="bar-val">1,751</span></div>
+            <div class="bar-row"><span class="bar-yr">115</span><div class="bar-track"><div class="bar-fill" style="width:96.0%;background:#94a3b8"></div></div><span class="bar-val">2,350</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:66.3%;background:#38bdf8"></div></div><span class="bar-val" style="color:#38bdf8">1,622</span></div>
+          </div>
+          <div class="card-note">115.12.21 官方統計表公布，較去年大減 728 人，來到近四年最低點！</div>
+          <a class="src-link" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">官方統計來源（交大招生網）↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#b91c1c">成功大學</span>
+            <span class="pill pill-down">116 改單招 (-17.7%*)</span>
+          </div>
+          <div class="card-group">690 資訊工程學系（台南 443 + 台北 1,167）</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113*</span><div class="bar-track"><div class="bar-fill" style="width:61.9%;background:#64748b"></div></div><span class="bar-val">1,463</span></div>
+            <div class="bar-row"><span class="bar-yr">114*</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">2,362</span></div>
+            <div class="bar-row"><span class="bar-yr">115*</span><div class="bar-track"><div class="bar-fill" style="width:82.8%;background:#94a3b8"></div></div><span class="bar-val">1,956</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:68.2%;background:#38bdf8"></div></div><span class="bar-val" style="color:#38bdf8">1,610</span></div>
+          </div>
+          <div class="card-note">*註：113–115 成大為「VB0 資訊聯招」（含資工／醫資／AI）；116 改拆開單獨招考，690 資工系報考資格通過共 1,610 人（醫資 104、AI 學程 162 另計）。</div>
+          <a class="src-link" href="https://adms-acad.ncku.edu.tw/var/file/44/1044/img/4427/502989695.html" target="_blank" rel="noopener">官方統計來源（成大 116 資格通過表）↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#047857">政治大學</span>
+            <span class="pill pill-wait">116 待公布</span>
+          </div>
+          <div class="card-group">資訊工程學系（原資科系）－資訊系統組</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113</span><div class="bar-track"><div class="bar-fill" style="width:37.7%;background:#64748b"></div></div><span class="bar-val">321</span></div>
+            <div class="bar-row"><span class="bar-yr">114</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">851</span></div>
+            <div class="bar-row"><span class="bar-yr">115</span><div class="bar-track"><div class="bar-fill" style="width:37.1%;background:#94a3b8"></div></div><span class="bar-val">316</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:#38bdf8"></div></div><span class="bar-val" style="color:#94a3b8">待公布</span></div>
+          </div>
+          <div class="card-note">亮點：政大 115 僅 316 人報考且<strong>備取遞補到第 39 名</strong>（114 遞補到第 154 名、113 遞補到第 53 名），實際錄取機會遠高於帳面正取率！116 預計 12/28 審核後公布。</div>
+          <a class="src-link" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">官方統計來源（政大招生專區）↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#6d28d9">中央大學</span>
+            <span class="pill pill-down">近 4 年新低 (-17.3%)</span>
+          </div>
+          <div class="card-group">資工類（含資工一般組／軟工／AI）</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113</span><div class="bar-track"><div class="bar-fill" style="width:92.0%;background:#64748b"></div></div><span class="bar-val">2,340</span></div>
+            <div class="bar-row"><span class="bar-yr">114</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">2,544</span></div>
+            <div class="bar-row"><span class="bar-yr">115</span><div class="bar-track"><div class="bar-fill" style="width:83.9%;background:#94a3b8"></div></div><span class="bar-val">2,134</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:69.3%;background:#38bdf8"></div></div><span class="bar-val" style="color:#38bdf8">1,764</span></div>
+          </div>
+          <div class="card-note">中央官方 116 報名人數統計表：資工類 1,764 人，連續兩年明顯下滑，較 114 高峰少掉 780 人！</div>
+          <a class="src-link" href="https://admission.ncu.edu.tw/p/406-1024-13867,r598.php" target="_blank" rel="noopener">官方統計來源（中央 116 報名人數表）↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#b45309">中興大學</span>
+            <span class="pill pill-down">較 115 降 18.0%</span>
+          </div>
+          <div class="card-group">891 資訊工程學系 甲組</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113</span><div class="bar-track"><div class="bar-fill" style="width:74.0%;background:#64748b"></div></div><span class="bar-val">1,383</span></div>
+            <div class="bar-row"><span class="bar-yr">114</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">1,870</span></div>
+            <div class="bar-row"><span class="bar-yr">115</span><div class="bar-track"><div class="bar-fill" style="width:99.9%;background:#94a3b8"></div></div><span class="bar-val">1,868</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:81.9%;background:#38bdf8"></div></div><span class="bar-val" style="color:#38bdf8">1,532</span></div>
+          </div>
+          <div class="card-note">中興官方 116 報名人數表（2026/12/14 公布）：甲組一般生 1,532 人（另乙組 68 人），較前兩年 1,870 高峰顯著降溫。</div>
+          <a class="src-link" href="https://recruit.nchu.edu.tw/grade-exam/master/116/116M_EnterData.pdf" target="_blank" rel="noopener">官方統計來源（中興 116 報名人數 PDF）↗</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="school-badge" style="background:#0e7490">中山大學</span>
+            <span class="pill pill-wait">116 待公布</span>
+          </div>
+          <div class="card-group">資訊工程學系碩士班 甲組</div>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-yr">113</span><div class="bar-track"><div class="bar-fill" style="width:88.0%;background:#64748b"></div></div><span class="bar-val">1,386</span></div>
+            <div class="bar-row"><span class="bar-yr">114</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#64748b"></div></div><span class="bar-val">1,575</span></div>
+            <div class="bar-row"><span class="bar-yr">115</span><div class="bar-track"><div class="bar-fill" style="width:87.4%;background:#94a3b8"></div></div><span class="bar-val">1,376</span></div>
+            <div class="bar-row"><span class="bar-yr">116</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:#38bdf8"></div></div><span class="bar-val" style="color:#94a3b8">待公布</span></div>
+          </div>
+          <div class="card-note">116 學年度 12/16 剛截止報名，教務處預計 12 月底～1 月初公布報名人數統計表；一般生名額 28 名。</div>
+          <a class="src-link" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">官方統計來源（中山招生網）↗</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="footer-note">
+      資料核對時間：2026-12-24 · 全數取自各校教務處招生組官方 PDF／網頁統計表（純考試入學一般生，不含推甄與在職專班）
+    </div>
+  </div>
+</body>
+</html>
