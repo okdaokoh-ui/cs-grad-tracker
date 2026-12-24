@@ -1,0 +1,172 @@
+{
+  "schools": [
+    {
+      "id": "nycu",
+      "name": "陽明交大",
+      "full_name": "國立陽明交通大學 資訊學院／資工所",
+      "color": "#1d4ed8",
+      "sources": [
+        {
+          "id": "nycu_exam_json",
+          "label": "交大招生組（碩士班考試入學）",
+          "url": "https://exam.nycu.edu.tw/ap/FuncItem/GetExamNewsJSON?sn=ma-me",
+          "fallback_url": "https://exam.nycu.edu.tw/ma-me.html",
+          "parser": "nycu_json",
+          "scope": "exam"
+        },
+        {
+          "id": "nycu_cs",
+          "label": "交大資工系（招生公告）",
+          "url": "https://www.cs.nycu.edu.tw/announcements?type=admission",
+          "parser": "nycu_cs",
+          "scope": "dept"
+        }
+      ]
+    },
+    {
+      "id": "ncku",
+      "name": "成大",
+      "full_name": "國立成功大學 資訊工程學系／相關研究所",
+      "color": "#b91c1c",
+      "sources": [
+        {
+          "id": "ncku_adms_latest",
+          "label": "成大招生組（招生最新公告）",
+          "url": "https://adms-acad.ncku.edu.tw/p/403-1044-2763-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "exam"
+        },
+        {
+          "id": "ncku_adms_master",
+          "label": "成大招生組（碩士班招生）",
+          "url": "https://adms-acad.ncku.edu.tw/p/403-1044-3265-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "exam"
+        },
+        {
+          "id": "ncku_116_page",
+          "label": "成大 116 碩士班考試專屬公告頁",
+          "url": "https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw",
+          "parser": "generic_links",
+          "scope": "exam"
+        },
+        {
+          "id": "ncku_csie",
+          "label": "成大資工系（最新消息）",
+          "url": "https://www.csie.ncku.edu.tw/zh-hant/news",
+          "parser": "ncku_csie",
+          "scope": "dept"
+        }
+      ]
+    },
+    {
+      "id": "nccu",
+      "name": "政大",
+      "full_name": "國立政治大學 資訊工程學系（原資科系）",
+      "color": "#047857",
+      "sources": [
+        {
+          "id": "nccu_master",
+          "label": "政大招生專區（碩士班招生）",
+          "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "exam"
+        },
+        {
+          "id": "nccu_latest",
+          "label": "政大招生專區（最新招生公告）",
+          "url": "https://www.nccu.edu.tw/p/403-1000-125-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "exam"
+        },
+        {
+          "id": "nccu_cs",
+          "label": "政大資科／資工系（最新公告）",
+          "url": "https://www.cs.nccu.edu.tw/web/news/news.jsp",
+          "parser": "nccu_cs",
+          "scope": "dept"
+        }
+      ]
+    },
+    {
+      "id": "ncu",
+      "name": "中央",
+      "full_name": "國立中央大學 資訊工程學系／相關研究所",
+      "color": "#6d28d9",
+      "sources": [
+        {
+          "id": "ncu_master_exam",
+          "label": "中央招生網（碩士班考試）",
+          "url": "https://admission.ncu.edu.tw/p/403-1024-598-1.php",
+          "parser": "rpage",
+          "scope": "exam"
+        },
+        {
+          "id": "ncu_csie",
+          "label": "中央資工系（系辦公告）",
+          "url": "https://www.csie.ncu.edu.tw/p/403-1013-378-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "dept"
+        }
+      ]
+    },
+    {
+      "id": "nchu",
+      "name": "中興",
+      "full_name": "國立中興大學 資訊工程學系碩士班",
+      "color": "#b45309",
+      "sources": [
+        {
+          "id": "nchu_master_exam",
+          "label": "中興招生網（碩士班考試）",
+          "url": "https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B",
+          "parser": "nchu_aspx",
+          "scope": "exam"
+        },
+        {
+          "id": "nchu_cs",
+          "label": "中興資工系（碩博招生公告）",
+          "url": "https://cs.nchu.edu.tw/p/403-1002-62-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "dept"
+        }
+      ]
+    },
+    {
+      "id": "nsysu",
+      "name": "中山",
+      "full_name": "國立中山大學 資訊工程學系／資安所",
+      "color": "#0e7490",
+      "sources": [
+        {
+          "id": "nsysu_master_exam",
+          "label": "中山招生網（碩士班考試入學）",
+          "url": "https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw",
+          "parser": "generic_links",
+          "scope": "exam"
+        },
+        {
+          "id": "nsysu_exam_sys",
+          "label": "中山 116 碩士班考試系統公告",
+          "url": "https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41",
+          "parser": "generic_links",
+          "scope": "exam"
+        },
+        {
+          "id": "nsysu_cse_news",
+          "label": "中山資工系（系所公告）",
+          "url": "https://cse.nsysu.edu.tw/p/403-1205-11-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "dept"
+        },
+        {
+          "id": "nsysu_cse_reg",
+          "label": "中山資工系（新生報到遞補）",
+          "url": "https://cse.nsysu.edu.tw/p/403-1205-2646-1.php?Lang=zh-tw",
+          "parser": "rpage",
+          "scope": "dept"
+        }
+      ]
+    }
+  ]
+}
