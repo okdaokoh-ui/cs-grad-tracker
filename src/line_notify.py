@@ -9,6 +9,22 @@ def _safe_uri(url: str, fallback: str) -> str:
     return fallback
 
 
+def _get_target_ids() -> list[str]:
+    raw_ids = []
+    for env_key in ("LINE_TARGET_IDS", "LINE_USER_ID", "LINE_GROUP_ID"):
+        val = os.environ.get(env_key, "").strip()
+        if val:
+            raw_ids.extend(x.strip() for x in val.replace(";", ",").split(",") if x.strip())
+    # Deduplicate while preserving order
+    seen = set()
+    targets = []
+    for tid in raw_ids:
+        if tid not in seen:
+            seen.add(tid)
+            targets.append(tid)
+    return targets
+
+
 def send_line_flex(
     *,
     headline: str,
@@ -18,9 +34,9 @@ def send_line_flex(
     urgent_deadlines: list[dict],
 ) -> tuple[bool, str]:
     token = os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", "").strip()
-    user_id = os.environ.get("LINE_USER_ID", "").strip()
-    if not token or not user_id:
-        return False, "Skipped LINE push: LINE_CHANNEL_ACCESS_TOKEN or LINE_USER_ID not set."
+    targets = _get_target_ids()
+    if not token or not targets:
+        return False, "Skipped LINE push: LINE_CHANNEL_ACCESS_TOKEN or target IDs not set."
 
     fallback_url = report_url if report_url.startswith("http") else "https://exam.nycu.edu.tw/ma-me.html"
 
@@ -199,28 +215,57 @@ def send_line_flex(
         },
     }
 
-    payload = {
-        "to": user_id,
-        "messages": [
-            {
-                "type": "flex",
-                "altText": headline[:380],
-                "contents": flex_bubble,
-            }
-        ],
-    }
-
-    req = urllib.request.Request(
-        "https://api.line.me/v2/bot/message/push",
-        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
-        },
-        method="POST",
+    base_url = fallback_url.rstrip("/")
+    flex_bubble["footer"]["contents"].append(
+        {
+            "type": "box",
+            "layout": "horizontal",
+            "spacing": "sm",
+            "margin": "sm",
+            "contents": [
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {"type": "uri", "label": "📊 報考人數表", "uri": f"{base_url}/stats.html"},
+                },
+                {
+                    "type": "button",
+                    "style": "secondary",
+                    "height": "sm",
+                    "action": {"type": "uri", "label": "🔗 准考證入口", "uri": f"{base_url}/links.html"},
+                },
+            ],
+        }
     )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return True, f"LINE push sent (HTTP {resp.status})"
-    except Exception as exc:
-        return False, f"LINE push failed: {exc}"
+
+    results = []
+    all_ok = True
+    for tid in targets:
+        payload = {
+            "to": tid,
+            "messages": [
+                {
+                    "type": "flex",
+                    "altText": headline[:380],
+                    "contents": flex_bubble,
+                }
+            ],
+        }
+        req = urllib.request.Request(
+            "https://api.line.me/v2/bot/message/push",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {token}",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                results.append(f"{tid[:6]}...:HTTP {resp.status}")
+        except Exception as exc:
+            all_ok = False
+            results.append(f"{tid[:6]}...:ERR({exc})")
+
+    return all_ok, "LINE push results -> " + ", ".join(results)

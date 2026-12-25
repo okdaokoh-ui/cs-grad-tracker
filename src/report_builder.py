@@ -418,6 +418,7 @@ def build_report(
           <h1>{_esc(headline)}</h1>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="ics-btn" style="background:#4f46e5" href="links.html">🔗 准考證與六校入口</a>
           <a class="ics-btn" style="background:#059669" href="stats.html">📊 116 vs 歷屆報考人數</a>
           <a class="ics-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆 (.ics)</a>
         </div>
@@ -433,18 +434,18 @@ def build_report(
       <div class="groups-grid">{groups_html}</div>
     </section>
 
-    <section class="section">
+    <section class="section" id="urgent">
       <h2>🔥 本次新公告 & 近期必做提醒</h2>
       {urgent_cards_html}
     </section>
 
-    <section class="section">
+    <section class="section" id="calendar">
       <h2>📅 116 六校官方公開行事曆（上網確認／印准考證／考場／筆試／放榜／報到）</h2>
       <div class="filters" id="cal-filters">{"".join(filter_buttons)}</div>
       <div id="cal-list">{timeline_html}</div>
     </section>
 
-    <section class="section">
+    <section class="section" id="news">
       <h2>🏫 六校官方考試入學公告總覽（點擊直達官網原文）</h2>
       <div class="filters" id="news-filters">{"".join(filter_buttons)}</div>
       <div id="news-list">{news_html}</div>
