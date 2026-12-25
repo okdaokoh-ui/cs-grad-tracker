@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>116 六校資工所：准考證列印與官方系統直達</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 20px 14px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #312e81, #0f172a 72%);
+      border: 1px solid #6366f155;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .hero-sub { color: #a5b4fc; font-size: 13px; font-weight: 700; }
+    .hero h1 { margin: 6px 0 8px; font-size: 22px; }
+    .hero-desc { color: #cbd5e1; font-size: 14px; margin: 0; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+      text-decoration: none; padding: 8px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+    }
+    .nav-btn:hover { background: #334155; border-color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill { color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .date-tag { font-size: 12px; font-weight: 700; color: #fbbf24; }
+    .group-name { font-size: 14px; font-weight: 700; color: #f8fafc; }
+    .info-box {
+      background: #0f172a99; border-radius: 8px; padding: 10px 12px;
+      font-size: 13px; color: #cbd5e1;
+    }
+    .info-box div { margin-bottom: 4px; }
+    .info-box div:last-child { margin-bottom: 0; }
+    .links { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+    .btn {
+      display: block; text-align: center; text-decoration: none;
+      padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      transition: opacity .15s ease;
+    }
+    .btn:hover { opacity: .9; }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-sub { background: #273449; color: #e2e8f0; border: 1px solid #475569; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-sub">116 學年度六校資工所 · 考生快速傳送門</div>
+          <h1>🔗 准考證列印 &amp; 六校官方系統一鍵直達</h1>
+        </div>
+        <div class="nav-btns">
+          <a class="nav-btn" href="index.html">🔥 考情與行事曆</a>
+          <a class="nav-btn" href="stats.html">📊 報考人數表</a>
+          <a class="nav-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆</a>
+        </div>
+      </div>
+      <p class="hero-desc">所有准考證都是「從開放日起一路開放到考試前」皆可上網列印；點下方按鈕即可直達各校報名／准考證系統與官方公告頁。</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#1d4ed8">陽明交大</span>
+          <span class="date-tag">筆試：1/27–1/28</span>
+        </div>
+        <div class="group-name">810 資訊聯招（資科工／網工／多媒體／數據／資安）</div>
+        <div class="info-box">
+          <div>🚨 <strong>1/7–1/8 必做：</strong>上網確認報名狀況與相片審核</div>
+          <div>🖨️ <strong>准考證開放：</strong>1/20 起～考前</div>
+          <div>🏫 <strong>試場配置：</strong>1/26（筆試前一日）公布</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://apply.nycu.edu.tw/" target="_blank" rel="noopener">交大報名／准考證列印系統 ↗</a>
+          <a class="btn btn-sub" href="https://exam.nycu.edu.tw/ma-me.html" target="_blank" rel="noopener">陽明交大碩士班考試招生網 ↗</a>
+          <a class="btn btn-sub" href="https://www.cs.nycu.edu.tw/announcements?type=admission" target="_blank" rel="noopener">交大資工系招生公告 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#b91c1c">成功大學</span>
+          <span class="date-tag">筆試：1/28</span>
+        </div>
+        <div class="group-name">690 資訊工程學系碩士班（不可用計算機）</div>
+        <div class="info-box">
+          <div>🖨️ <strong>准考證開放：</strong>12/30 09:00 起～考前</div>
+          <div>🏫 <strong>考場配置：</strong>預定 1/14（考前二週）公布</div>
+          <div>🎓 <strong>放榜／報到：</strong>3/2 放榜；3/3–3/9 線上登記</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://campus4.ncku.edu.tw/door/" target="_blank" rel="noopener">成大報名／准考證列印系統 ↗</a>
+          <a class="btn btn-sub" href="https://adms-acad.ncku.edu.tw/p/406-1044-227148,r3265.php?Lang=zh-tw" target="_blank" rel="noopener">成大 116 碩士班考試專屬頁 ↗</a>
+          <a class="btn btn-sub" href="https://www.csie.ncku.edu.tw/zh-hant/news" target="_blank" rel="noopener">成大資工系最新消息 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#047857">政治大學</span>
+          <span class="date-tag">筆試：2/1–2/2</span>
+        </div>
+        <div class="group-name">資訊工程學系（原資科系）－資訊系統組</div>
+        <div class="info-box">
+          <div>🚨 <strong>12/28 14:00 必做：</strong>查詢報名資格審核結果</div>
+          <div>🖨️ <strong>准考證開放：</strong>預定 1/15 起～考前</div>
+          <div>🎓 <strong>放榜／報到：</strong>2/25 放榜；4/13 報到意願截止</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">政大碩士班招生專區（審核/准考證）↗</a>
+          <a class="btn btn-sub" href="https://www.cs.nccu.edu.tw/web/news/news.jsp" target="_blank" rel="noopener">政大資科／資工系官網公告 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#6d28d9">中央大學</span>
+          <span class="date-tag">筆試：1/29–1/30</span>
+        </div>
+        <div class="group-name">資訊工程學系碩士班（一般組／資工類）</div>
+        <div class="info-box">
+          <div>🟢 <strong>准考證開放：</strong>12/16 起已開放！現在就能印</div>
+          <div>🏫 <strong>試場教室：</strong>1/27 公布試場分配表</div>
+          <div>🎓 <strong>放榜：</strong>2/18 16:00 初試放榜</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://cis.ncu.edu.tw/ExamRegister/" target="_blank" rel="noopener">中央報名／准考證列印系統 ↗</a>
+          <a class="btn btn-sub" href="https://admission.ncu.edu.tw/p/403-1024-598-1.php" target="_blank" rel="noopener">中央碩士班考試最新消息 ↗</a>
+          <a class="btn btn-sub" href="https://www.csie.ncu.edu.tw/p/403-1013-378-1.php?Lang=zh-tw" target="_blank" rel="noopener">中央資工系系辦公告 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#b45309">中興大學</span>
+          <span class="date-tag">筆試：2/2</span>
+        </div>
+        <div class="group-name">891 資訊工程學系碩士班－甲組</div>
+        <div class="info-box">
+          <div>🖨️ <strong>准考證開放：</strong>1/15 09:00 起～考前</div>
+          <div>🎓 <strong>放榜：</strong>3/3 第一梯次放榜</div>
+          <div>🚨 <strong>報到死線：</strong>3/8–3/15 17:00 網路報到／意願登記</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://mewtwo.nchu.edu.tw/enroll/recut_login" target="_blank" rel="noopener">中興招生系統（准考證／報到）↗</a>
+          <a class="btn btn-sub" href="https://recruit.nchu.edu.tw/grade-exam/master/index-master.aspx?examc=B" target="_blank" rel="noopener">中興碩士班考試招生網 ↗</a>
+          <a class="btn btn-sub" href="https://cs.nchu.edu.tw/p/403-1002-62-1.php?Lang=zh-tw" target="_blank" rel="noopener">中興資工系碩博招生公告 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="pill" style="background:#0e7490">中山大學</span>
+          <span class="date-tag">筆試：2/3</span>
+        </div>
+        <div class="group-name">資訊工程學系碩士班－甲組（不可用計算機）</div>
+        <div class="info-box">
+          <div>🖨️ <strong>應考證開放：</strong>12/28 17:00 起～考前</div>
+          <div>🏫 <strong>試場查詢：</strong>1/31（考前 3 天）起開放</div>
+          <div>🎓 <strong>放榜：</strong>3/5 第一階段、3/24 第二階段</div>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41" target="_blank" rel="noopener">中山 116 考試系統（印應考證）↗</a>
+          <a class="btn btn-sub" href="https://exam-oaa.nsysu.edu.tw/p/412-1065-2039.php?Lang=zh-tw" target="_blank" rel="noopener">中山碩士班考試入學專頁 ↗</a>
+          <a class="btn btn-sub" href="https://cse.nsysu.edu.tw/p/403-1205-11-1.php?Lang=zh-tw" target="_blank" rel="noopener">中山資工系系所公告 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -122,15 +122,16 @@
       <div class="hero-top">
         <div>
           <div class="hero-sub">116 學年度碩士班【純考試入學】· 六校資工所 24H 雲端追蹤（已排除推甄）</div>
-          <h1>📋 [資工所追蹤] 6 校目前無新增異動</h1>
+          <h1>🔴 [重要｜資工所] 政大3天後開放資格確認｜中山3天後開放印准考證</h1>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="ics-btn" style="background:#4f46e5" href="links.html">🔗 准考證與六校入口</a>
           <a class="ics-btn" style="background:#059669" href="stats.html">📊 116 vs 歷屆報考人數</a>
           <a class="ics-btn" href="116_cs_exam_calendar.ics" download>📅 匯入行事曆 (.ics)</a>
         </div>
       </div>
       <div class="hero-meta">
-        <span>🕒 最後更新：2026-12-25 15:18（台灣時間）</span>
+        <span>🕒 最後更新：2026-12-25 15:58（台灣時間）</span>
         <span>🔄 每 12 小時自動巡檢（09:00 / 21:00）</span>
       </div>
     </header>
@@ -145,12 +146,35 @@
 <div class="group-chip"><span class="school-pill" style="background:#0e7490">中山</span><span>資訊工程學系碩士班－甲組（OS/資結 + 離散/線代）</span></div></div>
     </section>
 
-    <section class="section">
+    <section class="section" id="urgent">
       <h2>🔥 本次新公告 & 近期必做提醒</h2>
-      <div class="empty-box">✅ 本次巡檢 6 所學校考試入學管道皆無新增公告或 3 天內急迫期限，請安心備考！</div>
+      
+                <a class="alert-card alert-deadline" href="https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill">政大</span>
+                    <span class="tag tag-danger">🔴 最高重要｜影響考試/錄取資格</span>
+                    <span class="tag tag-warn">📅 3 天後開始開放（非截止）（2026-12-28）</span>
+                    <span class="tag tag-cat">資格確認</span>
+                  </div>
+                  <div class="card-title">報名資格審核結果公告（14:00 起上網確認是否有補件問題）</div>
+                  <div class="card-hint">【影響考試資格】已報名完成者正常都會通過，但務必花 1 分鐘上網確認審核狀態，萬一資料有誤才來得及聯絡補救。</div>
+                </a>
+                
+
+                <a class="alert-card alert-deadline" href="https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41" target="_blank" rel="noopener">
+                  <div class="card-top">
+                    <span class="school-pill">中山</span>
+                    <span class="tag tag-danger">🔴 最高重要｜影響考試/錄取資格</span>
+                    <span class="tag tag-warn">📅 3 天後開始開放（非截止）（2026-12-28）</span>
+                    <span class="tag tag-cat">印准考證</span>
+                  </div>
+                  <div class="card-title">開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）</div>
+                  <div class="card-hint">【開放開始日，不是 12/28 截止】12/28 17:00 起開放自行列印，一直到考試前都可下載；學校不寄紙本，考試當天一定要帶去。</div>
+                </a>
+                
     </section>
 
-    <section class="section">
+    <section class="section" id="calendar">
       <h2>📅 116 六校官方公開行事曆（上網確認／印准考證／考場／筆試／放榜／報到）</h2>
       <div class="filters" id="cal-filters"><button class="filter-btn active" data-filter="all">全部 6 校</button><button class="filter-btn" data-filter="nycu">陽明交大 (1)</button><button class="filter-btn" data-filter="ncku">成大 (1)</button><button class="filter-btn" data-filter="nccu">政大 (0)</button><button class="filter-btn" data-filter="ncu">中央 (2)</button><button class="filter-btn" data-filter="nchu">中興 (2)</button><button class="filter-btn" data-filter="nsysu">中山 (1)</button></div>
       <div id="cal-list">
@@ -635,7 +659,7 @@
             </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="news">
       <h2>🏫 六校官方考試入學公告總覽（點擊直達官網原文）</h2>
       <div class="filters" id="news-filters"><button class="filter-btn active" data-filter="all">全部 6 校</button><button class="filter-btn" data-filter="nycu">陽明交大 (1)</button><button class="filter-btn" data-filter="ncku">成大 (1)</button><button class="filter-btn" data-filter="nccu">政大 (0)</button><button class="filter-btn" data-filter="ncu">中央 (2)</button><button class="filter-btn" data-filter="nchu">中興 (2)</button><button class="filter-btn" data-filter="nsysu">中山 (1)</button></div>
       <div id="news-list">
@@ -717,7 +741,7 @@
             </div>
     </section>
 
-    <section class="section warn-box"><h3>⚠️ 部分來源本次連線異常</h3><ul><li>政大 (政大資科／資工系（最新公告）): &lt;urlopen error timed out&gt;</li></ul></section>
+    <section class="section warn-box"><h3>⚠️ 部分來源本次連線異常</h3><ul><li>政大 (政大資科／資工系（最新公告）): &lt;urlopen error [WinError 10060] 連線嘗試失敗，因為連線對象有一段時間並未正確回應，或是連線建立失敗，因為連線的主機無法回應。&gt;</li></ul></section>
   </div>
 
   <script>
