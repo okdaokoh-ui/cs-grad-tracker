@@ -63,8 +63,9 @@
     "nsysu_admit_card|d1": "2026-12-27T01:54:29+08:00",
     "ncku_admit_card|d3": "2026-12-27T01:54:29+08:00",
     "nccu_qual_check|d0": "2026-12-28T02:19:25+08:00",
-    "nsysu_admit_card|d0": "2026-12-28T02:19:25+08:00"
+    "nsysu_admit_card|d0": "2026-12-28T02:19:25+08:00",
+    "ncku_admit_card|d1": "2026-12-29T07:09:59+08:00"
   },
-  "last_notification_id": "20261228-153927",
-  "last_run": "2026-12-28T15:39:27+08:00"
+  "last_notification_id": "20261229-070959",
+  "last_run": "2026-12-29T07:09:59+08:00"
 }

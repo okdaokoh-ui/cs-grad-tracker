@@ -1,30 +1,30 @@
 {
-  "notification_id": "20261228-153927",
-  "updated_at": "2026-12-28T15:39:27+08:00",
-  "updated_at_display": "2026-12-28 15:39",
+  "notification_id": "20261229-070959",
+  "updated_at": "2026-12-29T07:09:59+08:00",
+  "updated_at_display": "2026-12-29 07:09",
   "has_updates": true,
-  "headline": "📌 [資工所] 政大共2則新公告",
-  "summary_body": "• [政大｜招生資訊] 政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」\n• [政大｜招生資訊] 政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
+  "headline": "🔴 [重要｜資工所] 成大明天起開放印准考證",
+  "summary_body": "• [🔴最高重要｜成大明天起開放印准考證] 開始開放列印准考證（09:00 起～1/28 考前皆可印）",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
-  "new_count": 2,
-  "urgent_deadline_count": 0,
-  "new_items": [
+  "new_count": 0,
+  "urgent_deadline_count": 1,
+  "new_items": [],
+  "urgent_deadlines": [
     {
-      "school": "政大",
-      "badge": "🔵 一般｜招生公告",
-      "title": "政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
-      "url": "https://www.nccu.edu.tw/p/406-1000-24931,r122.php?Lang=zh-tw",
-      "date": "",
-      "action_hint": "政大發布新招生訊息，可點擊連結檢視詳細內容。"
-    },
-    {
-      "school": "政大",
-      "badge": "🔵 一般｜招生公告",
-      "title": "政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
-      "url": "https://www.nccu.edu.tw/p/406-1000-24931,r125.php?Lang=zh-tw",
-      "date": "",
-      "action_hint": "政大發布新招生訊息，可點擊連結檢視詳細內容。"
+      "id": "ncku_admit_card",
+      "school_id": "ncku",
+      "school_name": "成大",
+      "date": "2026-12-30",
+      "end_date": "2027-01-28",
+      "time": "09:00",
+      "importance": "critical",
+      "date_type": "open",
+      "title": "開始開放列印准考證（09:00 起～1/28 考前皆可印）",
+      "category": "印准考證",
+      "url": "https://campus4.ncku.edu.tw/door/",
+      "note": "【開放開始日，不是 12/30 截止】12/30 09:00 起開放登入列印，開放至考試前皆可下載，請務必印出並核對考科節次。",
+      "days_left": 1,
+      "is_ongoing": false
     }
-  ],
-  "urgent_deadlines": []
+  ]
 }
