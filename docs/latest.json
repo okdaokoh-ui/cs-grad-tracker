@@ -1,45 +1,30 @@
 {
-  "notification_id": "20261228-021925",
-  "updated_at": "2026-12-28T02:19:25+08:00",
-  "updated_at_display": "2026-12-28 02:19",
+  "notification_id": "20261228-153927",
+  "updated_at": "2026-12-28T15:39:27+08:00",
+  "updated_at_display": "2026-12-28 15:39",
   "has_updates": true,
-  "headline": "🔴 [重要｜資工所] 政大今天起開放資格確認｜中山今天起開放印准考證",
-  "summary_body": "• [🔴最高重要｜政大今天起開放資格確認] 報名資格審核結果公告（14:00 起上網確認是否有補件問題）\n• [🔴最高重要｜中山今天起開放印准考證] 開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）",
+  "headline": "📌 [資工所] 政大共2則新公告",
+  "summary_body": "• [政大｜招生資訊] 政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」\n• [政大｜招生資訊] 政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
-  "new_count": 0,
-  "urgent_deadline_count": 2,
-  "new_items": [],
-  "urgent_deadlines": [
+  "new_count": 2,
+  "urgent_deadline_count": 0,
+  "new_items": [
     {
-      "id": "nccu_qual_check",
-      "school_id": "nccu",
-      "school_name": "政大",
-      "date": "2026-12-28",
-      "time": "14:00",
-      "importance": "critical",
-      "date_type": "open",
-      "title": "報名資格審核結果公告（14:00 起上網確認是否有補件問題）",
-      "category": "資格確認",
-      "url": "https://www.nccu.edu.tw/p/403-1000-122-1.php?Lang=zh-tw",
-      "note": "【影響考試資格】已報名完成者正常都會通過，但務必花 1 分鐘上網確認審核狀態，萬一資料有誤才來得及聯絡補救。",
-      "days_left": 0,
-      "is_ongoing": false
+      "school": "政大",
+      "badge": "🔵 一般｜招生公告",
+      "title": "政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
+      "url": "https://www.nccu.edu.tw/p/406-1000-24931,r122.php?Lang=zh-tw",
+      "date": "",
+      "action_hint": "政大發布新招生訊息，可點擊連結檢視詳細內容。"
     },
     {
-      "id": "nsysu_admit_card",
-      "school_id": "nsysu",
-      "school_name": "中山",
-      "date": "2026-12-28",
-      "end_date": "2027-02-03",
-      "time": "17:00",
-      "importance": "critical",
-      "date_type": "open",
-      "title": "開始開放列印應考證／准考證（17:00 起～2/3 考前皆可印）",
-      "category": "印准考證",
-      "url": "https://examsys-acad.nsysu.edu.tw/main/exam_system_main.php?examno=41",
-      "note": "【開放開始日，不是 12/28 截止】12/28 17:00 起開放自行列印，一直到考試前都可下載；學校不寄紙本，考試當天一定要帶去。",
-      "days_left": 0,
-      "is_ongoing": false
+      "school": "政大",
+      "badge": "🔵 一般｜招生公告",
+      "title": "政大116學年度碩士班招生考試「報名人數統計表」及「報名結果查詢」",
+      "url": "https://www.nccu.edu.tw/p/406-1000-24931,r125.php?Lang=zh-tw",
+      "date": "",
+      "action_hint": "政大發布新招生訊息，可點擊連結檢視詳細內容。"
     }
-  ]
+  ],
+  "urgent_deadlines": []
 }
