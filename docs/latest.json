@@ -1,30 +1,13 @@
 {
   "notification_id": "20261230-043543",
-  "updated_at": "2026-12-30T04:35:43+08:00",
-  "updated_at_display": "2026-12-30 04:35",
-  "has_updates": true,
-  "headline": "🔴 [重要｜資工所] 成大今天起開放印准考證",
-  "summary_body": "• [🔴最高重要｜成大今天起開放印准考證] 開始開放列印准考證（09:00 起～1/28 考前皆可印）",
+  "updated_at": "2026-12-30T15:33:23+08:00",
+  "updated_at_display": "2026-12-30 15:33",
+  "has_updates": false,
+  "headline": "📋 [資工所追蹤] 6 校目前無新增異動",
+  "summary_body": "本次巡檢交大、成大、政大、中央、中興、中山資工所，無新公告或近期提醒。",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
   "new_count": 0,
-  "urgent_deadline_count": 1,
+  "urgent_deadline_count": 0,
   "new_items": [],
-  "urgent_deadlines": [
-    {
-      "id": "ncku_admit_card",
-      "school_id": "ncku",
-      "school_name": "成大",
-      "date": "2026-12-30",
-      "end_date": "2027-01-28",
-      "time": "09:00",
-      "importance": "critical",
-      "date_type": "open",
-      "title": "開始開放列印准考證（09:00 起～1/28 考前皆可印）",
-      "category": "印准考證",
-      "url": "https://campus4.ncku.edu.tw/door/",
-      "note": "【開放開始日，不是 12/30 截止】12/30 09:00 起開放登入列印，開放至考試前皆可下載，請務必印出並核對考科節次。",
-      "days_left": 0,
-      "is_ongoing": false
-    }
-  ]
+  "urgent_deadlines": []
 }
