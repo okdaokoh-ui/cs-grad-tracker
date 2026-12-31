@@ -1,22 +1,13 @@
 {
   "notification_id": "20261231-073245",
-  "updated_at": "2026-12-31T07:32:45+08:00",
-  "updated_at_display": "2026-12-31 07:32",
-  "has_updates": true,
-  "headline": "🔴 [重要｜資工所] 成大資格確認新公告",
-  "summary_body": "• [成大｜資格確認] 更新! 經雙語中心審核後, 115學年下學期取得coursera學生帳號",
+  "updated_at": "2026-12-31T15:38:19+08:00",
+  "updated_at_display": "2026-12-31 15:38",
+  "has_updates": false,
+  "headline": "📋 [資工所追蹤] 6 校目前無新增異動",
+  "summary_body": "本次巡檢交大、成大、政大、中央、中興、中山資工所，無新公告或近期提醒。",
   "report_url": "https://okdaokoh-ui.github.io/cs-grad-tracker/",
-  "new_count": 1,
+  "new_count": 0,
   "urgent_deadline_count": 0,
-  "new_items": [
-    {
-      "school": "成大",
-      "badge": "🔴 最高重要｜影響資格",
-      "title": "更新! 經雙語中心審核後, 115學年下學期取得coursera學生帳號名單, 再次開放登記至1/4 23:59",
-      "url": "https://www.csie.ncku.edu.tw/zh-hant/news/13660",
-      "date": "2026-12-30",
-      "action_hint": "請點擊連結檢視詳細內容。"
-    }
-  ],
+  "new_items": [],
   "urgent_deadlines": []
 }
